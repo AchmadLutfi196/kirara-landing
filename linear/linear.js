@@ -6,7 +6,6 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const icons={
  arrow:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6-6-6 6 6 6',close:'m6 6 12 12M6 18 18 6',
  book:'M12 5v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2Z',
- game:'M7 7h10a5 5 0 0 1 5 5l-1 6a2 2 0 0 1-3 1l-3-3H9l-3 3a2 2 0 0 1-3-1l-1-6a5 5 0 0 1 5-5Zm-1 5h4m-2-2v4m8-3h.01m2 3h.01',
  quiz:'M8 3h8l4 4v14H4V3h4Zm8 0v5h4M9 12a3 3 0 1 1 4 3v1m-1 3h.01',
  user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
  star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z',
@@ -15,77 +14,125 @@ const icons={
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v6m0-10h.01',
  trophy:'M8 3h8v7a4 4 0 0 1-8 0V3Zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-4 2h8',
  sound:'M11 4 6 8H3v8h3l5 4V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
- play:'m8 4 12 8-12 8Z',refresh:'M3 10a9 9 0 1 1 2 8M3 3v7h7',help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3v2m-1 3h.01',home:'m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10'
+ soundOff:'M11 4 6 8H3v8h3l5 4V4Zm4 5 5 6m0-6-5 6',
+ play:'m8 4 12 8-12 8Z',pause:'M9 5v14M15 5v14',refresh:'M3 10a9 9 0 1 1 2 8M3 3v7h7',help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3v2m-1 3h.01',home:'m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10',
+ expand:'M4 4h6M4 4v6m16-6h-6m6 0v6M4 20h6m-6 0v-6m16 6h-6m6 0v-6',
+ bot:'M4 11a7 7 0 0 1 14 0v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5Zm8-7v3M8 14h.01M16 14h.01M8 17h8',
+ users:'M9 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm9 8a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4M16.5 11a3.5 3.5 0 0 0-1-6.7M17 15a4 4 0 0 1 4 4',
+ flag:'M5 21V4m0 1h12l-3 4 3 4H5',
+ lock:'M7 11V8a5 5 0 0 1 10 0v3m-13 0h16v10H4V11Zm8 4v3'
 };
 const icon=name=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]||icons.info}"/></svg>`;
-const dims={logo:[165,127],sakera:[311,315],marlena:[231,230],jokotole:[597,520],'potre-koneng':[368,206],'ke-lesap':[365,206],'art-jokotole':[369,206],odeng:[103,118],celurit:[101,97],'art-batik':[365,201],'art-karapan':[368,201]};
-const img=(name,alt,cls='od-media')=>`<img src="assets/${name}.png" alt="${esc(alt)}" width="${dims[name][0]}" height="${dims[name][1]}" class="${cls}" loading="lazy">`;
+const dims={logo:[165,127],sakera:[311,315],marlena:[231,230],'potre-koneng':[368,206],'ke-lesap':[365,206],cakraningrat:[736,412]};
+const img=(name,alt,cls='od-media')=>{const d=dims[name]||[640,360];return `<img src="assets/${name}.png" alt="${esc(alt)}" width="${d[0]}" height="${d[1]}" class="${cls}" loading="lazy">`;};
 const button=(action,text,cls='btn-secondary',ic='',extra='')=>`<button type="button" class="btn ${cls}" data-action="${action}" ${extra}>${ic?icon(ic):''}<span>${text}</span></button>`;
 const badge=(text,cls='',ic='')=>`<span class="badge ${cls}">${ic?icon(ic):''}${text}</span>`;
 const notice=(text,cls='',ic='info')=>`<div class="notice ${cls}">${icon(ic)}<p>${text}</p></div>`;
 const progress=(value,label,right='')=>`<div class="progress-container"><div class="progress-label"><span>${label}</span><strong>${right||value+'%'}</strong></div><progress class="progress-track" max="100" value="${value}" aria-label="${esc(label)}">${value}%</progress></div>`;
 const guide=(who,text,slim=false)=>`<div class="guide ${slim?'slim':''}">${img(who,who==='sakera'?'Sakera, pemandu belajar':'Marlena, sahabat membaca')}<div class="od-field"><strong>${who==='sakera'?'Kak Sakera':'Kak Marlena'}</strong><p>${text}</p></div></div>`;
-const time=n=>`${Math.floor(n/60).toString().padStart(2,'0')}:${(n%60).toString().padStart(2,'0')}`;
+const pageHeading=(title,subtitle,action='')=>`<div class="page-heading"><div><h1>${title}</h1>${subtitle?`<p>${subtitle}</p>`:''}</div>${action}</div>`;
+const time=n=>`${Math.floor(n/60).toString().padStart(2,'0')}:${(Math.round(n%60)).toString().padStart(2,'0')}`;
+const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+const escapeRegExp=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 
-const STORIES=[
- {id:'jokotole',title:'Jokotole & Kuda Si Giga',origin:'Sumenep',category:'Kisah kepahlawanan',readerImage:'jokotole',cardImage:'art-jokotole',minutes:7,desc:'Ksatria sakti pembela keadilan, bersama kuda bersayap Si Giga.',
-  text:{heading:'Bab 1: Kelahiran dan Kesaktian Jokotole',paras:['Jokotole adalah putra dari Putri Potre Koneng dan Adipoday. Sejak kecil, ia diasuh oleh Empu Kelleng di Desa Majungan. Jokotole dikenal memiliki kekuatan luar biasa dan hati yang sangat dermawan.','Ketika beranjak dewasa, Jokotole mendapat hadiah pusaka cemeti sakti dan kuda bersayap bernama Si Giga. Dengan ketulusan dan keberaniannya, ia membantu membangun pintu gerbang Kerajaan Majapahit yang megah.'],quote:'“Kekuatan sejati bukanlah untuk menaklukkan yang lemah, melainkan untuk menegakkan keadilan dan melindungi sesama insan ciptaan Tuhan.”'},
-  glossary:[['Adipoday','Ayah Jokotole dalam cuplikan cerita ini.'],['Empu Kelleng','Tokoh yang mengasuh Jokotole di Desa Majungan.'],['Pusaka Cemeti','Cemeti sakti yang diterima Jokotole.']],
-  guide:'Mengapa Jokotole rela membantu orang lain meski memiliki kesaktian besar?',
-  questions:[{question:'Siapakah ksatria perkasa asal Madura yang menunggangi kuda bersayap bernama Si Giga untuk membela keadilan?',options:['Jokotole','Putri Potre Koneng','Ke’ Lesap','Empu Kelleng'],correct:0,explanation:'Jokotole adalah ksatria yang menunggangi Si Giga.'}]},
- {id:'potre-koneng',title:'Putri Potre Koneng',origin:'Sumenep',category:'Legenda keraton',readerImage:'potre-koneng',cardImage:'potre-koneng',minutes:6,desc:'Putri penuh welas asih dalam legenda dari Gua Payudan.',
-  text:{heading:'Bab 1: Putri Penyayang dari Sumenep',paras:['Dikisahkan di tanah Sumenep, hiduplah seorang putri bernama Potre Koneng. Ia gemar menumbuhkan rempah-rempah dan mengolah ramuan untuk membantu warga yang sedang sakit. Kebaikannya membuat seluruh kampung menyayanginya.','Suatu hari, ramuan buatan Putri Koneng berhasil menolong banyak warga. Sejak itu, ia dikenang sebagai putri penyayang yang selalu berbagi, dan kisahnya menjadi legenda yang bertahan di Gua Payudan, Sumenep.'],quote:'“Kebaikan yang diberikan dengan tulus akan dikenang jauh lebih lama daripada kecantikan.”'},
-  glossary:[['Potre Koneng','Putri; “koneng” berarti kuning dalam bahasa Madura.'],['Ramuan','Campuran rempah untuk pengobatan tradisional.'],['Gua Payudan','Gua di Sumenep yang dikenang dalam legenda ini.']],
-  guide:'Mengapa warga kampung menyayangi Putri Potre Koneng?',
-  questions:[{question:'Dari daerah manakah asal kisah Putri Potre Koneng?',options:['Sumenep','Bangkalan','Pamekasan','Sampang'],correct:0,explanation:'Kisah Putri Potre Koneng dikenal sebagai legenda dari Sumenep.'}]},
- {id:'ke-lesap',title:'Ke’ Lesap Sang Pemberani',origin:'Bangkalan',category:'Kisah perjuangan',readerImage:'ke-lesap',cardImage:'ke-lesap',minutes:8,desc:'Kisah perjuangan seorang pemberani pembela rakyat Madura.',
-  text:{heading:'Bab 1: Pemberani dari Bangkalan',paras:['Dikisahkan di Bangkalan, ada seorang pemuda pemberani yang oleh rakyat disapa Ke’ Lesap. Ia tidak tega melihat warga kecil diperlakukan semena-mena, lalu berani membela mereka.','Ketangguhan dan ketulusan Ke’ Lesap dijunjung tinggi warga. Hingga kini, kisahnya masih dipakai orang tua untuk menanamkan sikap berani, rendah hati, dan suka menolong kepada anak-anak.'],quote:'“Kesederhanaan adalah rumah keberanian; yang hatinya tulus tidak takut kehilangan.”'},
-  glossary:[['Ke’ Lesap','Tokoh pemberani dalam kisah rakyat Bangkalan.'],['Pemberani','Orang yang berani membela yang benar.'],['Rendah hati','Tidak sombong meskipun hebat.']],
-  guide:'Apa yang membuat Ke’ Lesap dijunjung tinggi oleh warga?',
-  questions:[{question:'Kisah Ke’ Lesap Sang Pemberani berasal dari daerah?',options:['Bangkalan','Sumenep','Sampang','Pamekasan'],correct:0,explanation:'Ke’ Lesap adalah tokoh dalam kisah rakyat dari Bangkalan.'}]}
-];
+/* Konten dari dokumen sumber: Segmen Cerita.docx + Bank_Soal_Kuis KIRARA.docx (linear/content.js) */
+const STORIES=(window.KIRARA_CONTENT?.stories||[]);
+const STORY_DESC={
+ 'ke-lesap':'Pemuda dari Bangkalan yang berani membela rakyat dari penindasan upeti.',
+ 'potre-koneng':'Putri Sumenep yang sabar, adil, dan bijaksana menjaga kedamaian keraton.',
+ 'cakraningrat':'Adipati Madura barat yang memimpin dengan amanah, keadilan, dan musyawarah.'
+};
 const story=()=>STORIES.find(s=>s.id===lin.story)||STORIES[0];
-const questions=()=>story().questions;
-const cultures=[
- {id:'pesaan',label:'Pakaian adat pria',term:"Pesa’an",desc:'Baju hitam dengan kaos garis merah-putih.',image:'sakera'},
- {id:'odeng',label:'Penutup kepala',term:'Odeng',desc:'Ikat kepala batik berlipat.',image:'odeng'},
- {id:'celurit',label:'Senjata tradisional',term:'Celurit',desc:'Bilah baja melengkung bulan sabit.',image:'celurit'},
- {id:'batik',label:'Kain khas daerah',term:'Batik Madura',desc:'Kain bermotif flora dengan warna berani.',image:'art-batik'},
- {id:'karapan',label:'Pesta pacuan rakyat',term:'Karapan Sapi',desc:'Lomba pacuan sepasang sapi.',image:'art-karapan'}
-];
-const termOrder=['celurit','batik','pesaan','karapan','odeng'];
+const questions=()=>story().questions||[];
+const DIFFS={
+ mudah:{label:'Mudah',seconds:30,botAcc:.55,botDelay:[10,20],desc:'Waktu lebih panjang: 30 detik tiap soal.'},
+ sedang:{label:'Sedang',seconds:20,botAcc:.75,botDelay:[7,14],desc:'Waktu seimbang: 20 detik tiap soal.'},
+ sulit:{label:'Sulit',seconds:12,botAcc:.9,botDelay:[3.5,7],desc:'Tantangan cepat: 12 detik tiap soal. Robot makin sigap!'}
+};
+const MODES={
+ individu:{label:'Mode Individu',icon:'user',desc:'Kerjakan 10 soal sendiri satu per satu, kumpulkan poin sebanyak-banyaknya.'},
+ bot:{label:'VS Robot (AI)',icon:'bot',desc:'Adu cepat dan tepat melawan robot. Jawaban benar memberi poin plus bonus kecepatan.'},
+ race:{label:'VS Pemain Lain',icon:'users',desc:'Balapan estafet dua tim: Tim Biru dan Tim Merah menjawab soal berbeda secara bersamaan. Poin tertinggi menang!'}
+};
 
-const STORAGE='kirara.linear.v1';
-const freshGame=()=>({selected:null,pairs:{},confirmed:[],errors:[],checked:false,elapsed:0,finished:false});
-const freshQuiz=()=>({index:0,answer:null,doubt:false,review:false,revealed:false,elapsed:0,finished:false,answers:[]});
-const defaults=()=>({version:1,name:'',story:'',readDone:false,game:freshGame(),quiz:freshQuiz(),lastResult:null});
+const STORAGE='kirara.linear.v2';
+const freshSetup=()=>({mode:'individu',difficulty:'sedang'});
+const defaults=()=>({version:2,name:'',story:'',stage:'',segIndex:0,segReached:0,readDone:false,audioOn:true,setup:freshSetup(),quizRun:null,lastResult:null});
 let lin=defaults(),storageAvailable=true;
-try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved?.version===1)lin={...defaults(),...saved,game:{...freshGame(),...saved.game},quiz:{...freshQuiz(),...saved.quiz}};}catch(e){storageAvailable=false;}
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');
+ if(saved?.version===2)lin={...defaults(),...saved,setup:{...freshSetup(),...saved.setup}};
+}catch(e){storageAvailable=false;}
+if(lin.story&&!STORIES.some(s=>s.id===lin.story)){lin.story='';lin.readDone=false;lin.segIndex=0;lin.segReached=0;lin.quizRun=null;}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(lin));storageAvailable=true;return true;}catch(e){storageAvailable=false;return false;}}
-const points=()=>(lin.readDone?50:0)+(lin.game.finished?500:0)+(lin.lastResult?.score===100?20:0);
+function resultPoints(r){if(!r)return 0;if(r.mode==='race')return Math.max(r.teams.biru.score,r.teams.merah.score);if(r.mode==='bot')return r.playerScore;return r.score||0;}
+const points=()=>(lin.readDone?50:0)+resultPoints(lin.lastResult);
 
-let stage=lin.name?(lin.quiz.finished?'hasil':lin.game.finished?'kuis':lin.story?'baca':'pilih'):'welcome';
-if(lin.quiz.finished)stage='hasil';
-if(!lin.name)stage='welcome';
-if(lin.name&&!lin.story)stage='pilih';
+const STAGES=[['welcome','Nama','user'],['pilih','Pilih Cerita','book'],['baca','Baca Cerita','book'],['mode','Mode Kuis','quiz'],['kuis','Kuis','quiz'],['hasil','Hasil','trophy']];
+const BACK_MAP={pilih:'welcome',baca:'pilih',mode:'baca',kuis:'mode',hasil:'mode'};
+function deriveStage(){
+ if(!lin.name)return 'welcome';
+ if(lin.quizRun)return 'kuis';
+ if(lin.story&&lin.readDone&&lin.lastResult)return 'hasil';
+ if(lin.story&&lin.readDone)return 'mode';
+ if(lin.story)return 'baca';
+ return 'pilih';
+}
+let stage=['welcome','pilih','baca','mode','kuis','hasil'].includes(lin.stage)?lin.stage:deriveStage();
+/* validasi prasyarat tahap tersimpan */
+if(stage==='pilih'&&!lin.name)stage='welcome';
+if(stage==='baca'&&!lin.story)stage=deriveStage();
+if(stage==='mode'&&!(lin.story&&lin.readDone))stage=deriveStage();
+if(stage==='kuis'&&!lin.quizRun)stage=deriveStage();
+if(stage==='hasil'&&!lin.lastResult)stage=deriveStage();
+if(stage==='welcome'&&lin.name&&lin.stage!=='welcome')stage=deriveStage();
 
-let toastTimeout,dialogReturn;
+let toastTimeout,dialogReturn,speaking=false;
 function toast(message){const node=$('#toast');node.innerHTML=`${icon('info')}<span>${esc(message)}</span>`;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>node.replaceChildren(),6500);}
-function modal(title,body,actions=''){dialogReturn=document.activeElement;const d=$('#modal');d.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${title}</h2>${button('close-modal','Tutup','btn-ghost icon-button','close','aria-label="Tutup dialog"')}</div><div class="dialog-body">${body}</div>${actions?`<div class="dialog-actions">${actions}</div>`:''}`;d.showModal();$('input,textarea,button',d)?.focus();}
+function modal(title,body,actions=''){dialogReturn=document.activeElement;const d=$('#modal');d.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2>${button('close-modal','Tutup','btn-ghost icon-button','close','aria-label="Tutup dialog"')}</div><div class="dialog-body">${body}</div>${actions?`<div class="dialog-actions">${actions}</div>`:''}`;d.showModal();const f=$('input,textarea,button',d);f?.focus();}
 function closeModal(){const d=$('#modal');if(d.open)d.close();}
 $('#modal').addEventListener('close',()=>{if(dialogReturn?.isConnected)dialogReturn.focus();});
 
-const STAGES=[['welcome','Nama','user'],['pilih','Pilih Cerita','book'],['baca','Baca Cerita','book'],['game','Mini Game','game'],['kuis','Kuis','quiz'],['hasil','Hasil','trophy']];
-const BACK_MAP={pilih:'welcome',baca:'pilih',game:'baca',kuis:'game',hasil:'kuis'};
+/* ---------------- Suara (Web Speech / voice-over) ---------------- */
+function updateVoiceButtons(){
+ $$('.js-voice-label').forEach(el=>{el.textContent=speaking?'Berhenti Memutar':`Dengarkan Segmen ${lin.segIndex+1}`;});
+ $$('[data-action="voice-toggle"]').forEach(b=>{const ic=$('.icon',b);if(ic)ic.outerHTML=icon(speaking?'pause':'play');});
+}
+function stopSpeak(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){} speaking=false;updateVoiceButtons();}
+function speakSegment(){
+ if(!lin.audioOn){toast('Audio sedang OFF. Nyalakan tombol suara di bar atas untuk mendengarkan.');return;}
+ if(!('speechSynthesis' in window)){toast('Suara narasi tidak tersedia di perangkat/browser ini. Tetap bisa membaca teksnya ya.');return;}
+ stopSpeak();
+ const seg=story().segments[lin.segIndex];if(!seg)return;
+ try{
+  const u=new SpeechSynthesisUtterance(`${seg.title}. ${seg.text}`);
+  u.lang='id-ID';u.rate=.92;u.pitch=1;
+  const voices=speechSynthesis.getVoices();
+  const voice=voices.find(v=>/^id/i.test(v.lang))||voices.find(v=>/indonesia/i.test(v.name));
+  if(voice)u.voice=voice;
+  u.onend=u.onerror=()=>{speaking=false;updateVoiceButtons();};
+  speaking=true;updateVoiceButtons();
+  speechSynthesis.speak(u);
+ }catch(e){speaking=false;updateVoiceButtons();toast('Suara narasi tidak dapat diputar di perangkat ini.');}
+}
+function maybeSpeak(){if(lin.audioOn&&stage==='baca')speakSegment();}
+
+/* ---------------- Bar atas ---------------- */
 function topBar(){
  const idx=STAGES.findIndex(s=>s[0]===stage);
- const done={welcome:!!lin.name,pilih:!!lin.story,baca:lin.readDone,game:lin.game.finished,kuis:lin.quiz.finished};
+ const done={welcome:!!lin.name,pilih:!!lin.story,baca:lin.readDone,mode:!!lin.lastResult||!!lin.quizRun,kuis:!!lin.lastResult};
  const backTarget=BACK_MAP[stage];
  return `${backTarget?`<button type="button" class="btn btn-ghost lin-back" data-action="lin-back" aria-label="Kembali ke tahap ${STAGES.find(s=>s[0]===backTarget)[1]}">${icon('back')}<span>${STAGES.find(s=>s[0]===backTarget)[1]}</span></button>`:''}<span class="lin-brand"><img src="assets/logo.png" alt="Logo KIRARA">KIRARA</span>
- <ol class="lin-steps" aria-label="Tahap petualangan">${STAGES.map(([id,label,ic],i)=>`<li class="lin-step ${i===idx?'current':done[id]?'done':''}" ${i===idx?'aria-current="step"':''}><span class="lin-step-num">${done[id]?icon('check'):i+1}</span>${label}</li>`).join('')}</ol>
- <span class="lin-points">${icon('star')}<span>${points().toLocaleString('id-ID')}</span></span>`;
+ <ol class="lin-steps" aria-label="Tahap petualangan">${STAGES.map(([id,label],i)=>`<li class="lin-step ${i===idx?'current':done[id]?'done':''}" ${i===idx?'aria-current="step"':''}><span class="lin-step-num">${done[id]&&i!==idx?icon('check'):i+1}</span>${label}</li>`).join('')}</ol>
+ <div class="lin-top-actions">
+  <button type="button" class="lin-icon-btn ${lin.audioOn?'is-on':''}" data-action="toggle-audio" aria-pressed="${lin.audioOn}" aria-label="${lin.audioOn?'Audio ON, ketuk untuk mematikan':'Audio OFF, ketuk untuk menyalakan'}" title="Suara ON/OFF">${icon(lin.audioOn?'sound':'soundOff')}</button>
+  <button type="button" class="lin-icon-btn" data-action="toggle-fullscreen" aria-label="Layar penuh" title="Layar penuh">${icon('expand')}</button>
+  <button type="button" class="lin-icon-btn" data-action="lin-home" aria-label="Ke halaman awal" title="Halaman awal">${icon('home')}</button>
+  <span class="lin-points" aria-label="Poin budaya terkumpul">${icon('star')}<span>${points().toLocaleString('id-ID')}</span></span>
+ </div>`;
 }
 
+/* ---------------- Tahap: Nama ---------------- */
 function welcomeStage(){
  return `<section class="lin-welcome"><img class="scene-background" src="assets/kirara-village-background.png" width="1556" height="1011" alt="" decoding="async">
  <div class="lin-welcome-inner">
@@ -99,323 +146,402 @@ function welcomeStage(){
  </div></section>`;
 }
 
-function audioPlayer(){return `<section class="card audio-player" aria-label="Audio narator"><div class="od-row gap-4">${icon('sound')}<div class="od-field"><strong>Dengarkan cerita</strong><span class="small muted">Audio narator belum tersedia</span></div></div><div class="audio-controls"><button class="btn btn-primary icon-button" disabled aria-label="Putar audio, rekaman belum tersedia">${icon('play')}</button><span>00:00</span><input type="range" min="0" max="100" value="0" disabled aria-label="Posisi audio"><span>--:--</span><select class="input" disabled aria-label="Kecepatan audio"><option>1×</option></select></div></section>`;}
-
+/* ---------------- Tahap: Pilih Cerita ---------------- */
 function pilihStage(){
  const s=story();
  return `<section class="lin-pilih"><div class="lin-pilih-wrap">
- ${pageHeading('Pilih ceritamu, mulai petualangan.',`Halo ${esc(lin.name)}, pilih bebas salah satu kisah rakyat Madura tentang keberanian, kebaikan, dan perjuangan.`,badge(lin.story?'Kisah terpilih · '+esc(s.title):'3 kisah tersedia','terra','book'))}
- <div class="od-grid story-grid">${STORIES.map(x=>{const chosen=lin.story===x.id;return `<article class="card story-card ${chosen?'is-chosen':''}"><div class="story-media">${img(x.cardImage,x.title)}</div><div class="story-body"><div class="story-meta"><span>${icon('pin')}${esc(x.origin)}</span><span>${icon('clock')}${x.minutes} menit</span></div><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><div class="story-meta"><span class="story-reward">${icon('star')}+50 Poin Budaya</span></div>${button('lin-pilih-story',chosen?'Pilih Ulang Kisah Ini':'Pilih Kisah Ini',chosen?'btn-secondary':'btn-primary','book',`data-id="${x.id}"`)}</div></article>`;}).join('')}</div>
- <div class="mt-6">${guide('sakera',lin.story?'Kamu sudah memilih. Tekan tombol untuk membaca ulang atau ganti kisah.':'Pilih cerita paling menarik menurutmu, lalu lanjut membaca dengan Kak Marlena!')}</div>
+ ${pageHeading('Pilih ceritamu, mulai petualangan.',`Halo ${esc(lin.name)}, pilih bebas salah satu kisah rakyat Madura. Setiap cerita dibaca dalam 6 segmen pendek, ada kamus pop-up dan narasi suara.`,badge(lin.story?'Kisah terpilih · '+esc(s.title):'3 kisah tersedia','terra','book'))}
+ <div class="od-grid story-grid">${STORIES.map(x=>{const chosen=lin.story===x.id;return `<article class="card story-card ${chosen?'is-chosen':''}"><div class="story-media">${img(x.cardImage,x.title)}</div><div class="story-body"><div class="story-meta"><span>${icon('pin')}${esc(x.origin)}</span><span>${icon('clock')}${x.minutes} menit · 6 segmen</span></div><h2>${esc(x.title)}</h2><p><strong>${esc(x.subtitle)}.</strong> ${esc(STORY_DESC[x.id]||x.theme||'')}</p><div class="story-meta"><span class="story-reward">${icon('star')}+50 Poin Budaya</span></div>${button('lin-pilih-story',chosen?'Baca Ulang Kisah Ini':'Pilih Kisah Ini',chosen?'btn-secondary':'btn-primary','book',`data-id="${x.id}"`)}</div></article>`;}).join('')}</div>
+ <div class="mt-6">${guide('sakera',lin.story?'Kamu sudah memilih. Tekan tombol untuk membaca ulang atau ganti kisah.':'Pilih cerita paling menarik menurutmu! Ketuk kata bergaris bawah saat membaca untuk melihat artinya di Kamus Pop-Up.')}</div>
  </div></section>`;
 }
 
+/* ---------------- Tahap: Baca Cerita (bersegmen) ---------------- */
+function vocabEntry(storyObj,term){
+ const key=Object.keys(storyObj.vocab||{}).find(k=>k.toLowerCase()===String(term).toLowerCase());
+ return key?storyObj.vocab[key]:null;
+}
+function segmentHTML(storyObj,seg){
+ const terms=[...new Set(seg.vocab||[])].sort((a,b)=>b.length-a.length).filter(t=>vocabEntry(storyObj,t));
+ if(!terms.length)return `<p>${esc(seg.text)}</p>`;
+ const re=new RegExp('('+terms.map(escapeRegExp).join('|')+')','gi');
+ const parts=seg.text.split(re);
+ const lower=new Set(terms.map(t=>t.toLowerCase()));
+ return `<p>${parts.map(part=>{
+   if(lower.has(part.toLowerCase()))return `<button type="button" class="vocab-word" data-action="vocab-open" data-term="${esc(part)}" aria-label="Lihat arti kata ${esc(part)}">${esc(part)}</button>`;
+   return esc(part);
+ }).join('')}</p>`;
+}
 function bacaStage(){
- const s=story(),large=lin.largeText;
+ const s=story(),seg=s.segments[lin.segIndex],total=s.segments.length,last=lin.segIndex===total-1;
  return `<section class="lin-baca"><div class="lin-baca-wrap">
  <div class="reader-layout">
-  <aside><figure class="reader-figure"><img src="assets/${s.readerImage}.png" alt="Ilustrasi ${esc(s.title)}" width="${dims[s.readerImage][0]}" height="${dims[s.readerImage][1]}" class="od-media"><figcaption>${esc(s.title)} · ${esc(s.origin)}</figcaption></figure>${audioPlayer()}</aside>
-  <section class="card reader-copy"><div class="od-cluster between">${badge(s.category,'terra')}<span class="small muted od-row">${icon('clock')}±${s.minutes} menit baca</span></div>
-   <h1>${esc(s.text.heading)}</h1><article ${large?'style="font-size:26px"':''}>${s.text.paras.map(p=>`<p>${esc(p)}</p>`).join('')}<blockquote>${s.text.quote}</blockquote></article><details class="glossary"><summary>Kenali kata dalam cerita</summary><div class="od-stack gap-4 mt-4">${s.glossary.map(([t,d])=>`<p><strong>${esc(t)}</strong> — ${esc(d)}</p>`).join('')}</div></details>${guide('marlena',esc(s.guide))}
+  <aside>
+   <figure class="reader-figure">${img(s.readerImage,`Ilustrasi ${s.title}`)}<figcaption><strong>${esc(s.title)}</strong> · ${esc(s.origin)}<span class="visual-note">Visual segmen ini: ${esc(seg.visual)}</span></figcaption></figure>
+   <div class="card voice-card">
+    <div class="od-row gap-4">${icon('sound')}<div class="od-field"><strong>Dengarkan cerita</strong><span class="small muted">Narasi suara segmen ini</span></div>
+    <button type="button" class="audio-switch ${lin.audioOn?'is-on':''}" data-action="toggle-audio" aria-pressed="${lin.audioOn}" aria-label="Suara ${lin.audioOn?'aktif':'tidak aktif'}, ketuk untuk ${lin.audioOn?'mematikan':'menyalakan'}"><span class="switch-knob"></span><span class="switch-label">${lin.audioOn?'ON':'OFF'}</span></button></div>
+    <button type="button" class="btn btn-primary wide voice-play" data-action="voice-toggle">${icon(speaking?'pause':'play')}<span class="js-voice-label">${speaking?'Berhenti Memutar':`Dengarkan Segmen ${lin.segIndex+1}`}</span></button>
+    <p class="small muted">Tips: ketuk kata yang <strong>tebal bergaris bawah</strong> untuk membuka Kamus Pop-Up.</p>
+   </div>
+  </aside>
+  <section class="card reader-copy" data-scroll-key="copy">
+   <div class="od-cluster between">${badge(`${s.title} · Segmen ${lin.segIndex+1} dari ${total}`,'terra','book')}<span class="small muted od-row">${icon('clock')}±${s.minutes} menit untuk semua segmen</span></div>
+   <div class="seg-dots" role="group" aria-label="Navigasi segmen">${s.segments.map((x,i)=>`<button type="button" class="seg-dot ${i===lin.segIndex?'current':''} ${i<lin.segReached?'done':''}" data-action="seg-goto" data-index="${i}" ${i>lin.segReached?'disabled':''} aria-label="Segmen ${i+1}: ${esc(x.title)}${i>lin.segReached?' (terkunci)':''}" ${i===lin.segIndex?'aria-current="step"':''}>${i<lin.segReached&&i!==lin.segIndex?icon('check'):i+1}</button>`).join('')}</div>
+   <h1>${esc(seg.title)}</h1>
+   <article class="seg-article">${segmentHTML(s,seg)}</article>
+   ${guide('marlena','Baca pelan-pelan ya. Kalau ada kata yang belum kamu tahu artinya, ketuk kata bergaris bawahnya.')}
   </section>
  </div>
  <div class="lin-reader-footer">
-  ${button('lin-back','Sebelumnya','btn-secondary','back')}
-  <div class="reading-progress">${progress(lin.readDone?100:0,'Membaca cerita',lin.readDone?'Selesai dibaca':'Belum selesai dibaca')}</div>
-  ${button('lin-to-game','Lanjut Mini Game','btn-primary','game')}
+  ${lin.segIndex>0?button('seg-prev','Segmen Sebelumnya','btn-secondary','back'):button('lin-back','Pilih Cerita','btn-secondary','back')}
+  <div class="reading-progress">${progress(Math.round((lin.segIndex+1)/total*100),`Segmen ${lin.segIndex+1} dari ${total}`,last?'Terakhir':'Berlanjut')}</div>
+  ${last?button('seg-finish','Selesai Membaca · Buka Kuis','btn-primary','quiz'):button('seg-next','Segmen Berikutnya','btn-primary','arrow')}
  </div>
  </div></section>`;
 }
 
-function matchCorrect(id){return lin.game.confirmed.includes(id);}
-function matchStatus(id){return matchCorrect(id)?'correct':lin.game.errors.includes(id)?'wrong':lin.game.selected===id?'selected':lin.game.pairs[id]?'connected':'';}
-function gameStage(){
- const g=lin.game;
- const correct=g.confirmed.length,assigned=Object.keys(g.pairs).length;
- const message=g.finished?'Hebat! Semua pasangan sudah benar. Kamu semakin mengenal budaya Madura.':g.errors.length?'Masih ada pasangan yang belum tepat. Tarik ulang tali bertanda “Coba lagi”; pasangan benar tetap terkunci.':g.selected?'Kartu terpilih. Pilih nama tradisi di kanan dengan klik, Enter, atau Spasi.':assigned===5?'Semua tali sudah terpasang. Klik Periksa Jawaban untuk melihat hasilnya.':'Tarik tali dari pin kiri, lalu lepaskan pada kartu nama tradisi di kanan.';
- return `<section class="mini-game lin-game"><div class="od-stack gap-6">
- <div class="game-utility"><div class="od-cluster"><span class="badge terra">Misi Edukasi Budaya · Kelas VI SD</span></div><div class="game-counters"><div class="game-counter">${icon('clock')}<span class="od-field"><span class="small">Waktu bermain</span><strong id="game-time" class="timer">${time(g.elapsed)}</strong></span></div><div class="game-counter score">${icon('star')}<span class="od-field"><span class="small">Skor permainan</span><strong>${correct*100} <small>poin</small></strong></span></div>${button('game-hint','Petunjuk','btn-secondary','help')}</div></div>
- <header class="game-banner"><div class="game-title-icon">${icon('game')}</div><div class="od-field od-fill"><h1>Cocokkan Budaya Madura</h1><p>Pasangkan kartu gambar warisan adat Madura dengan nama tradisi yang tepat!</p></div><div class="game-progress">${progress(correct*20,'Pasangan selesai',correct+' / 5')}</div></header>
- <div class="card game-board"><div class="game-instruction">${icon('arrow')}<p id="match-instructions"><strong>Tarik talinya.</strong> Tahan pin kiri, tarik ke pasangan di kanan, lalu lepaskan. Bisa juga klik kedua kartu atau gunakan Tab dan Enter.</p></div>
- <div class="match-stage" role="group" aria-label="Papan pasangan budaya" aria-describedby="match-instructions"><div class="match-heading source-heading"><h2>Kartu Gambar Tradisi</h2><span>Kolom A</span></div><div class="match-heading target-heading"><h2>Nama Istilah Tradisi</h2><span>Kolom B</span></div><svg id="match-lines" class="match-lines" aria-hidden="true" focusable="false"></svg>
- ${cultures.map((c,i)=>{const status=matchStatus(c.id),paired=cultures.find(t=>t.id===g.pairs[c.id]);const label=status==='correct'?'Benar':status==='wrong'?'Coba lagi':status==='selected'?'Terpilih':paired?'Terhubung':'Belum terhubung';return `<button type="button" class="culture-match ${status}" style="grid-row:${i+2}" data-action="select-culture" data-id="${c.id}" aria-pressed="${g.selected===c.id}" aria-label="${i+1}. ${esc(c.label)}. ${esc(c.desc)} ${paired?'Pasangan: '+esc(paired.term)+'. ':''}${label}" ${matchCorrect(c.id)?'disabled':''}><span class="culture-picture">${img(c.image,c.label,'od-media')}</span><span class="od-field culture-copy"><span class="culture-label"><span class="culture-number">${i+1}</span><strong>${esc(c.label)}</strong></span><span class="culture-description">${esc(c.desc)}</span><span class="pair-state">${status==='correct'?icon('circlecheck'):status==='wrong'?icon('close'):''}${label}</span></span><span class="match-pin" data-source-pin="${c.id}" aria-hidden="true">${status==='correct'?icon('check'):status==='wrong'?icon('close'):icon('arrow')}</span></button>`;}).join('')}
- ${termOrder.map((id,i)=>{const c=cultures.find(x=>x.id===id),source=cultures.find(x=>g.pairs[x.id]===id);const status=source?matchStatus(source.id):'';const good=source&&matchCorrect(source.id);return `<button type="button" class="term-match ${status}" style="grid-row:${i+2}" data-action="select-term" data-id="${id}" aria-label="${esc(c.term)}. ${source?'Terhubung dengan kartu '+(cultures.indexOf(source)+1):'Belum terhubung'}${good?'. Benar':''}" ${good?'disabled':''}><span class="match-pin" data-target-pin="${id}" aria-hidden="true">${good?icon('check'):status==='wrong'?icon('close'):icon('arrow')}</span><span class="od-field od-fill"><strong class="term-name">${esc(c.term)}</strong><span class="term-source">${source?'Kartu '+(cultures.indexOf(source)+1)+' · '+source.label:'Belum ada kartu terhubung'}</span></span><span class="term-status">${good?icon('circlecheck'):status==='wrong'?icon('close'):icon('arrow')}<span>${good?'Benar':status==='wrong'?'Coba lagi':source?'Terhubung':'Pasangkan'}</span></span></button>`;}).join('')}
- </div><div class="game-feedback ${g.finished?'is-success':g.errors.length?'is-error':''}" role="status">${icon(g.finished?'circlecheck':g.errors.length?'info':'help')}<p>${message}</p></div>
- <div class="game-board-footer">${guide('sakera',g.finished?'Mantap! Yuk, lanjut ke Kuis Budaya!':'Perhatikan ciri khas pada gambar. Tenang, kamu boleh memperbaiki pasanganmu.',true)}<div class="game-actions">${button('lin-back','Sebelumnya','btn-secondary stage-back','back')}${button('reset-game','Reset','btn-secondary','refresh')}${g.finished?button('lin-to-kuis','Lanjut Kuis','btn-primary','arrow'):button('check-game','Periksa Jawaban','btn-primary','check',assigned<5?'disabled':'')}</div></div></div>
+/* ---------------- Tahap: Mode Kuis ---------------- */
+function modeStage(){
+ const su=lin.setup,d=DIFFS[su.difficulty];
+ return `<section class="lin-mode" data-scroll-key="section"><div class="lin-mode-wrap">
+ ${pageHeading('Kuis Evaluasi Akhir',`${esc(lin.name)}, cerita sudah selesai dibaca. Kuis kini terbuka — pilih cara bermainmu, lalu atur tingkat kesulitan.`,badge('Kuis terbuka','green','circlecheck'))}
+ <div class="mode-grid">${Object.entries(MODES).map(([id,m])=>`<button type="button" class="mode-card ${su.mode===id?'is-selected':''}" data-action="mode-select" data-id="${id}" aria-pressed="${su.mode===id}"><span class="mode-icon">${icon(m.icon)}</span><span class="od-field"><strong>${esc(m.label)}</strong><span>${esc(m.desc)}</span></span><span class="mode-check">${su.mode===id?icon('check'):''}</span></button>`).join('')}</div>
+ <section class="lin-config" aria-label="Konfigurasi kuis">
+  <div class="config-head"><h2>KONFIGURASI</h2><span class="config-head-icons">${icon('sound')}${icon('expand')}${icon('home')}</span></div>
+  <p class="config-label">Mode Permainan</p>
+  <div class="cfg-selected" aria-live="polite">${esc(MODES[su.mode].label)}</div>
+  <p class="config-label">Tingkat Kesulitan</p>
+  <div class="cfg-row">${Object.entries(DIFFS).map(([id,x])=>`<button type="button" class="cfg-btn ${su.difficulty===id?'is-selected':''}" data-action="diff-select" data-id="${id}" aria-pressed="${su.difficulty===id}">${esc(x.label)}</button>`).join('')}</div>
+  <p class="config-note">${icon('clock')}<span>${esc(d.desc)}${su.mode==='bot'?' Robot menjawab '+Math.round(DIFFS[su.difficulty].botAcc*100)+'% tepat dan bergerak otomatis.':''}${su.mode==='race'?' Kedua tim menjawab bersamaan, 5 soal untuk tiap tim.':''} Jawaban benar = 100 poin + bonus kecepatan.</span></p>
+  <button type="button" class="btn btn-primary cfg-start" data-action="quiz-start">${icon('play')}<span>Mulai Kuis · ${esc(MODES[su.mode].label)}</span></button>
+ </section>
+ <div class="lin-mode-footer">${button('lin-back','Kembali ke Cerita','btn-secondary stage-back','back')}${guide('sakera','Ingat-ingat lagi isi cerita tadi ya. Tidak apa-apa kalau keliru, yang penting berani mencoba!',true)}</div>
  </div></section>`;
 }
 
-function kuisStage(){
- const Q=questions();
- const q=Q[lin.quiz.index];
- const correct=lin.quiz.answer===q.correct;
- return `<section class="lin-kuis"><div class="quiz-layout">
- <aside class="quiz-guide">${img('sakera','Sakera mendampingi kuis')}<div class="od-stack gap-4 wide"><h2>Kamu pasti bisa!</h2><p>Ingat kembali kisah ${esc(story().title)} yang baru kamu baca.</p>${progress(Math.round(lin.quiz.answers.length/Q.length*100),'Pertanyaan',(lin.quiz.index+1)+' dari '+Q.length)}</div></aside>
- <section class="card quiz-main"><div class="od-cluster between">${badge('Kuis Budaya','gold','book')}<span class="activity-stat small">${icon('clock')}<span id="quiz-time" class="timer">${time(lin.quiz.elapsed)}</span></span></div>
- <h2 class="quiz-question">${esc(q.question)}</h2>
- <div class="quiz-options" role="group" aria-label="Pilihan jawaban">${q.options.map((a,i)=>`<button type="button" class="quiz-option ${lin.quiz.answer===i?'selected':''} ${lin.quiz.revealed?(i===q.correct?'correct':lin.quiz.answer===i?'wrong':''):''}" data-action="quiz-answer" data-index="${i}" aria-pressed="${lin.quiz.answer===i}" ${lin.quiz.revealed?'disabled':''}><span class="option-key">${'ABCD'[i]}</span><span class="od-fill">${esc(a)}</span>${lin.quiz.revealed&&i===q.correct?icon('circlecheck'):lin.quiz.revealed&&lin.quiz.answer===i?icon('close'):''}</button>`).join('')}</div>
- <div class="mt-6" role="status">${lin.quiz.revealed?notice((correct?'Benar! ':'Belum tepat. Jawaban: '+esc(q.options[q.correct])+'. ')+esc(q.explanation),correct?'success':'error',correct?'circlecheck':'info'):lin.quiz.review?notice('Tinjau pilihanmu, lalu tekan Periksa Jawaban.'):lin.quiz.doubt?notice('Soal ditandai ragu-ragu. Tinjau kembali sebelum menjawab.'):''}</div>
-  <div class="quiz-actions">${button('lin-back','Sebelumnya','btn-secondary stage-back','back')}${!lin.quiz.revealed?button('quiz-doubt',lin.quiz.doubt?'Batalkan Tanda':'Ragu-ragu','btn-secondary','help','aria-pressed="'+lin.quiz.doubt+'"'):''}${lin.quiz.revealed?button('quiz-advance','Berikutnya','btn-primary','arrow'):button('quiz-next',lin.quiz.review?'Periksa Jawaban':'Berikutnya','btn-primary','arrow',lin.quiz.answer===null?'disabled':'')}</div>
- </section></div></section>`;
+/* ---------------- Kuis: mesin permainan ---------------- */
+const totalRounds=run=>run.mode==='race'?5:10;
+function qAt(run,actor){
+ const qs=questions();
+ if(run.mode==='race')return qs[actor==='biru'?run.order[run.pos]:run.order[run.pos+5]];
+ return qs[run.order[run.pos]];
+}
+function prepareBot(run){
+ const q=qAt(run,'player'),d=DIFFS[run.difficulty];
+ let ans;if(Math.random()<d.botAcc)ans=q.correct;else{do{ans=Math.floor(Math.random()*4);}while(ans===q.correct);}
+ const delay=+(d.botDelay[0]+Math.random()*(d.botDelay[1]-d.botDelay[0])).toFixed(1);
+ run.bot={answer:ans,delay,correct:ans===q.correct};
+}
+function freshRun(){
+ const run={mode:lin.setup.mode,difficulty:lin.setup.difficulty,seconds:DIFFS[lin.setup.difficulty].seconds,
+  order:shuffle(questions().map((_,i)=>i)),pos:0,phase:'answer',scored:false,startedAt:Date.now(),
+  answer:null,timedOut:false,used:0,score:0,correctCount:0,bot:null,botScore:0,botCorrect:0,
+  answers:{biru:null,merah:null},outs:{biru:false,merah:false},usedBy:{biru:0,merah:0},scores:{biru:0,merah:0},corrects:{biru:0,merah:0}};
+ if(run.mode==='bot')prepareBot(run);
+ return run;
+}
+function startQuiz(){
+ stopSpeak();stopQuizClock();
+ lin.quizRun=freshRun();lin.lastResult=null;persist();
+ goStage('kuis');
+ toast('Kuis dimulai. Semangat, '+lin.name+'!');
+}
+function botPoints(run){return run.bot&&run.bot.correct?100+Math.max(0,Math.round((run.seconds-run.bot.delay)*2)):0;}
+function ptsFor(run,ok,used){return ok?100+Math.max(0,Math.round((run.seconds-used)*2)):0;}
+function finalizeRound(run){
+ if(run.scored)return;run.scored=true;run.phase='reveal';
+ if(run.mode==='race'){
+  ['biru','merah'].forEach(actor=>{const q=qAt(run,actor),ok=run.answers[actor]===q.correct;run.scores[actor]+=ptsFor(run,ok,run.usedBy[actor]);if(ok)run.corrects[actor]++;});
+ }else{
+  const q=qAt(run,'player'),ok=run.answer===q.correct;
+  run.score+=ptsFor(run,ok,run.used);if(ok)run.correctCount++;
+  if(run.mode==='bot'){run.botScore+=botPoints(run);if(run.bot.correct)run.botCorrect++;}
+ }
+}
+function buildResult(run){
+ const base={mode:run.mode,difficulty:run.difficulty,storyId:lin.story,elapsed:Math.round((Date.now()-run.startedAt)/1000)};
+ if(run.mode==='race'){
+  const b=run.scores.biru,m=run.scores.merah;
+  return {...base,teams:{biru:{score:b,correct:run.corrects.biru},merah:{score:m,correct:run.corrects.merah}},winner:b>m?'biru':m>b?'merah':'seri',total:5};
+ }
+ if(run.mode==='bot')return {...base,playerScore:run.score,botScore:run.botScore,correct:run.correctCount,botCorrect:run.botCorrect,total:10};
+ return {...base,score:run.score,correct:run.correctCount,total:10};
+}
+function finishQuiz(){
+ const run=lin.quizRun;if(!run)return;
+ lin.lastResult=buildResult(run);lin.quizRun=null;stopQuizClock();persist();goStage('hasil');
+}
+function nextRound(){
+ const run=lin.quizRun;if(!run||run.phase!=='reveal')return;
+ if(run.pos>=totalRounds(run)-1){finishQuiz();return;}
+ run.pos++;run.phase='answer';run.scored=false;run.answer=null;run.timedOut=false;run.used=0;
+ run.answers={biru:null,merah:null};run.outs={biru:false,merah:false};run.usedBy={biru:0,merah:0};
+ if(run.mode==='bot')prepareBot(run);
+ quizDeadlines={};persist();render();
 }
 
-const pageHeading=(title,subtitle,action='')=>`<div class="page-heading"><div><h1>${title}</h1>${subtitle?`<p>${subtitle}</p>`:''}</div>${action}</div>`;
+/* timer kuis */
+let quizTimer=null,quizDeadlines={};
+function stopQuizClock(){if(quizTimer)clearInterval(quizTimer);quizTimer=null;quizDeadlines={};}
+function remainingFor(run,actor){const dl=quizDeadlines[actor];return dl?Math.max(0,(dl-Date.now())/1000):run.seconds;}
+function tickQuiz(){
+ const run=lin.quizRun;if(!run||run.phase!=='answer'||stage!=='kuis'){stopQuizClock();return;}
+ const actors=run.mode==='race'?['biru','merah']:['player'];
+ let changed=false;
+ actors.forEach(actor=>{
+  const answered=run.mode==='race'?run.answers[actor]!==null:run.answer!==null;
+  const rem=remainingFor(run,actor);
+  const num=$(`[data-timer-for="${actor}"]`),bar=$(`[data-timer-bar-for="${actor}"]`);
+  if(num)num.textContent=String(Math.ceil(rem));
+  if(bar){bar.style.width=(rem/run.seconds*100)+'%';bar.classList.toggle('is-low',rem<=5);}
+  if(!answered&&rem<=0){
+   changed=true;
+   if(run.mode==='race'){run.answers[actor]=-1;run.outs[actor]=true;run.usedBy[actor]=run.seconds;}
+   else{run.answer=-1;run.timedOut=true;run.used=run.seconds;}
+  }
+ });
+ if(changed){
+  const done=run.mode==='race'?['biru','merah'].every(a=>run.answers[a]!==null):run.answer!==null;
+  if(done)finalizeRound(run);
+  persist();render({quiet:true});
+ }
+}
+function startQuizClock(){
+ if(quizTimer)clearInterval(quizTimer);quizTimer=null;
+ const run=lin.quizRun;if(stage!=='kuis'||!run||run.phase!=='answer')return;
+ const actors=run.mode==='race'?['biru','merah']:['player'];
+ actors.forEach(actor=>{
+  const answered=run.mode==='race'?run.answers[actor]!==null:run.answer!==null;
+  if(!answered&&!quizDeadlines[actor])quizDeadlines[actor]=Date.now()+run.seconds*1000;
+ });
+ quizTimer=setInterval(tickQuiz,100);
+}
+function answerQuiz(actor,index){
+ const run=lin.quizRun;if(!run||run.phase!=='answer')return;
+ const used=Math.min(run.seconds,Math.max(0,Math.round(run.seconds-remainingFor(run,actor))));
+ if(run.mode==='race'){
+  if(run.answers[actor]!==null)return;
+  run.answers[actor]=index;run.usedBy[actor]=used;
+  if(['biru','merah'].every(a=>run.answers[a]!==null))finalizeRound(run);
+ }else{
+  if(run.answer!==null)return;
+  run.answer=index;run.used=used;finalizeRound(run);
+ }
+ persist();render({quiet:true});
+}
+
+/* ---------------- Kuis: tampilan ---------------- */
+function timerHTML(actor,seconds){
+ return `<div class="quiz-timer"><span class="timer-num">${icon('clock')}<strong data-timer-for="${actor}">${seconds}</strong><small>detik</small></span><div class="timer-track"><div class="timer-fill" data-timer-bar-for="${actor}" style="width:100%"></div></div></div>`;
+}
+function optionsHTML(q,actor,selected,revealed,locked){
+ return `<div class="quiz-options ${actor==='biru'||actor==='merah'?'race-options':''}" role="group" aria-label="Pilihan jawaban">${q.options.map((a,i)=>`<button type="button" class="quiz-option ${selected===i?'selected':''} ${revealed?(i===q.correct?'correct':selected===i?'wrong':''):''}" data-action="quiz-answer" data-actor="${actor}" data-index="${i}" aria-pressed="${selected===i}" ${(revealed||locked||selected!==null)?'disabled':''}><span class="option-key">${'ABCD'[i]}</span><span class="od-fill">${esc(a)}</span>${revealed&&i===q.correct?icon('circlecheck'):revealed&&selected===i?icon('close'):''}</button>`).join('')}</div>`;
+}
+function singleKuisStage(){
+ const run=lin.quizRun,q=qAt(run,'player'),revealed=run.phase==='reveal',isBot=run.mode==='bot';
+ const correct=run.answer===q.correct;
+ const versus=isBot?`<div class="card quiz-versus">
+   <div class="versus-side"><span>KAMU</span><strong>${run.score}</strong><small>${run.correctCount} jawaban benar</small></div>
+   <div class="versus-mid">VS</div>
+   <div class="versus-side bot"><span>ROBOT</span><strong>${run.botScore}</strong><small>${revealed?`Menjawab “${esc(q.options[run.bot.answer])}” · ${run.bot.correct?'Benar':'Salah'} · ${run.bot.delay} detik · +${botPoints(run)} poin`:'Robot sedang berpikir…'}</small><div class="bot-bar ${revealed?'is-done':''}"><i style="width:${revealed?Math.min(100,run.bot.delay/run.seconds*100):0}%"></i></div></div>
+  </div>`:'';
+ const aside=isBot?'':`<aside class="quiz-guide card">${img('sakera','Sakera mendampingi kuis')}<div class="od-stack gap-4 wide"><h2>Kamu pasti bisa!</h2><p>Ingat kembali kisah ${esc(story().title)} yang baru kamu baca.</p>${progress(Math.round(run.pos/10*100),'Pertanyaan',(run.pos+1)+' dari 10')}<p class="quiz-live-score">${icon('star')} Skor sementara <strong>${run.score}</strong></p></div></aside>`;
+ return `<section class="lin-kuis"><div class="quiz-wrap">
+ ${versus}
+ <div class="quiz-single-grid">${aside}
+  <section class="card quiz-main">
+   <div class="od-cluster between">${badge(`${MODES[run.mode].label} · ${DIFFS[run.difficulty].label}`,'gold','quiz')}${timerHTML('player',run.seconds)}</div>
+   <p class="small muted mt-4">Soal ${run.pos+1} dari 10 · ${esc(q.level)}</p>
+   <h2 class="quiz-question">${esc(q.question)}</h2>
+   ${optionsHTML(q,'player',run.answer,revealed,false)}
+   <div class="mt-6" role="status">${revealed?notice((run.timedOut?'Waktu habis! ':correct?'Benar! +'+ptsFor(run,true,run.used)+' poin. ':'Belum tepat. Jawaban yang benar: '+esc(q.options[q.correct])+'. ')+`<strong>Pembahasan:</strong> ${esc(q.explanation)}`,correct?'success':'error',correct?'circlecheck':'info'):''}</div>
+   <div class="quiz-actions">${button('lin-back','Sebelumnya','btn-secondary stage-back','back')}${revealed?button('quiz-next-round',run.pos>=9?'Lihat Hasil':'Soal Berikutnya','btn-primary','arrow'):''}</div>
+  </section>
+ </div></div></section>`;
+}
+function racePanel(run,actor,label,cls){
+ const q=qAt(run,actor),selected=run.answers[actor],revealed=run.phase==='reveal',locked=selected!==null;
+ const ok=selected===q.correct;
+ return `<section class="card race-panel ${cls}" aria-label="Panel ${label}">
+  <header class="race-head"><span class="race-team">${label}</span><strong class="race-score">${run.scores[actor]}</strong></header>
+  ${revealed||locked?`<p class="race-locked">${icon('circlecheck')}<span>${locked?(run.outs[actor]?'Waktu habis':ok?'Terjawab benar':'Terjawab'):'Menunggu…'}</span></p>`:timerHTML(actor,run.seconds)}
+  <p class="small muted">Soal tim · ${esc(q.level)}</p>
+  <h2 class="race-question">${esc(q.question)}</h2>
+  ${optionsHTML(q,actor,selected,revealed,locked)}
+  ${revealed?`<p class="race-explain" role="status">${icon(ok?'circlecheck':'info')}<span><strong>${run.outs[actor]?'Waktu habis. ':ok?'Benar! ':''}Kunci: ${esc(q.options[q.correct])}.</strong> ${esc(q.explanation)}</span></p>`:''}
+ </section>`;
+}
+function raceKuisStage(){
+ const run=lin.quizRun,revealed=run.phase==='reveal';
+ return `<section class="lin-kuis"><div class="quiz-wrap">
+ <div class="race-scoreboard">
+  <div class="race-chip biru"><span>TIM BIRU</span><strong>${run.scores.biru}</strong></div>
+  <div class="race-round">BALAPAN ESTAFET<br><small>Ronde ${run.pos+1} dari 5 · ${DIFFS[run.difficulty].label}</small></div>
+  <div class="race-chip merah"><span>TIM MERAH</span><strong>${run.scores.merah}</strong></div>
+ </div>
+ <div class="race-grid">${racePanel(run,'biru','TIM BIRU','is-biru')}${racePanel(run,'merah','TIM MERAH','is-merah')}</div>
+ <div class="quiz-actions race-actions">${button('lin-back','Sebelumnya','btn-secondary stage-back','back')}${revealed?button('quiz-next-round',run.pos>=4?'Lihat Hasil':'Ronde Berikutnya','btn-primary','arrow'):''}</div>
+ </div></section>`;
+}
+function kuisStage(){
+ const run=lin.quizRun;
+ if(!run)return modeStage();
+ return run.mode==='race'?raceKuisStage():singleKuisStage();
+}
+
+/* ---------------- Tahap: Hasil ---------------- */
 function hasilStage(){
- const r=lin.lastResult,good=r&&r.score===100;
- return `<section class="lin-hasil"><div class="od-stack gap-6" style="max-width:1100px;width:100%">
- ${pageHeadingless()}
- <section class="card panel result-layout" style="padding:var(--s8)">
-  <div class="result-guide">${img('sakera','Sakera menyemangati hasil belajarmu')}<h2>${good?'Hebat Sakaleh!':'Terus semangat!'}</h2></div>
-  <div><p class="muted">Nilai Kuis Budaya</p><div class="result-score mt-4">${r?r.score:0}<small> / 100</small></div><div class="mt-4">${badge(good?'Tantangan terselesaikan':'Ayo coba lagi',good?'green':'terra',good?'circlecheck':'book')}</div>
-   <div class="result-stats"><div class="od-stat"><strong>${r?r.correct:0} dari ${r?r.total:questions().length}</strong><span class="muted small">Jawaban benar</span></div><div class="od-stat"><strong>${lin.game.finished?lin.game.confirmed.length+' / 5':'—'}</strong><span class="muted small">Pasangan mini game benar</span></div><div class="od-stat"><strong>${r?time(r.elapsed):'—'}</strong><span class="muted small">Waktu kuis</span></div></div>
-  ${lin.game.finished?`<div class="achievement">${icon('trophy')}<div class="od-field"><strong>Sahabat Budaya</strong><span class="small">Lencana Mini Game</span></div></div>`:''}
-  ${good?`<div class="achievement">${icon('trophy')}<div class="od-field"><strong>Pembaca Cermat</strong><span class="small">Lencana kuis sempurna</span></div></div>`:''}
-  <p class="mt-6">${good?'Kamu menyelesaikan petualangan dengan teliti. Terus kenali kekayaan budaya Madura!':'Belum tepat kali ini tidak apa-apa. Baca kembali cerita, lalu coba jawab dengan lebih teliti.'}</p>
-  <p class="small muted mt-4">Poin Budaya terkumpul: ${points().toLocaleString('id-ID')}.</p>
-  <div class="result-actions">${button('lin-restart','Ulangi Petualangan','btn-secondary','refresh')}${button('lin-finish','Selesai','btn-primary','home')}</div>
+ const r=lin.lastResult;
+ if(!r)return modeStage();
+ let headTitle,mainScore,mainLabel,stats,badgesList,guideText;
+ const readBadge=`<div class="achievement">${icon('trophy')}<div class="od-field"><strong>Pembaca Tuntas</strong><span class="small">Selesai membaca 6 segmen · +50 poin</span></div></div>`;
+ if(r.mode==='race'){
+  const win=r.winner==='seri'?'Pertandingan Seri!':r.winner==='biru'?'Tim Biru Menang!':'Tim Merah Menang!';
+  headTitle=win;mainScore=`${r.teams.biru.score} <small>—</small> ${r.teams.merah.score}`;mainLabel='Skor Tim Biru — Tim Merah';
+  stats=`<div class="od-stat"><strong>${r.teams.biru.correct} / 5</strong><span class="muted small">Benar · Tim Biru</span></div><div class="od-stat"><strong>${r.teams.merah.correct} / 5</strong><span class="muted small">Benar · Tim Merah</span></div><div class="od-stat"><strong>${time(r.elapsed)}</strong><span class="muted small">Durasi balapan</span></div>`;
+  badgesList=readBadge+`<div class="achievement">${icon('flag')}<div class="od-field"><strong>${r.winner==='seri'?'Dua Tim Hebat':(r.winner==='biru'?'Tim Biru Juara':'Tim Merah Juara')}</strong><span class="small">Lencana Balapan Estafet</span></div></div>`;
+  guideText='Kerja sama tim memang kunci kemenangan. Cerita lain juga bisa dimainkan dengan cara yang sama!';
+ }else if(r.mode==='bot'){
+  const verdict=r.playerScore>r.botScore?'Kamu Menang Melawan Robot!':r.playerScore<r.botScore?'Robot Lebih Cepat Kali Ini':'Seri Melawan Robot!';
+  headTitle=verdict;mainScore=`${r.playerScore} <small>—</small> ${r.botScore}`;mainLabel='Skor Kamu — Skor Robot';
+  stats=`<div class="od-stat"><strong>${r.correct} / ${r.total}</strong><span class="muted small">Jawabanmu benar</span></div><div class="od-stat"><strong>${r.botCorrect} / ${r.total}</strong><span class="muted small">Jawaban robot benar</span></div><div class="od-stat"><strong>${time(r.elapsed)}</strong><span class="muted small">Durasi kuis</span></div>`;
+  badgesList=readBadge+(r.playerScore>=r.botScore?`<div class="achievement">${icon('trophy')}<div class="od-field"><strong>Penakluk Robot</strong><span class="small">Lencana VS Robot</span></div></div>`:'');
+  guideText=r.playerScore>=r.botScore?'Robot kalah cepat darimu. Hebat, Sobat Budaya!':'Jangan menyerah. Baca lagi kisahnya, lalu tantang robot sekali lagi!';
+ }else{
+  const perfect=r.correct===r.total;
+  headTitle=perfect?'Hebat Sakaleh!':'Petualangan Selesai!';
+  mainScore=String(r.score);mainLabel='Skor Kuis Individu';
+  stats=`<div class="od-stat"><strong>${r.correct} dari ${r.total}</strong><span class="muted small">Jawaban benar</span></div><div class="od-stat"><strong>${DIFFS[r.difficulty].label}</strong><span class="muted small">Tingkat kesulitan</span></div><div class="od-stat"><strong>${time(r.elapsed)}</strong><span class="muted small">Durasi kuis</span></div>`;
+  badgesList=readBadge+(perfect?`<div class="achievement">${icon('trophy')}<div class="od-field"><strong>Pembaca Cermat</strong><span class="small">Semua jawaban benar</span></div></div>`:'');
+  guideText=perfect?'Kamu menyelesaikan petualangan dengan teliti. Terus kenali kekayaan budaya Madura!':'Tidak apa-apa belum sempurna. Baca kembali segmen ceritanya, lalu coba lagi dengan tenang.';
+ }
+ return `<section class="lin-hasil"><div class="od-stack gap-6 hasil-wrap">
+ ${pageHeading('Hasil Petualangan',`Inilah hasil belajarmu, ${esc(lin.name||'Sobat Budaya')}, dari kisah ${esc(story().title)}.`)}
+ <section class="card panel result-layout">
+  <div class="result-guide">${img('sakera','Sakera menyemangati hasil belajarmu')}<h2>${esc(headTitle)}</h2><p class="muted">${esc(guideText)}</p></div>
+  <div>
+   <p class="muted">${esc(mainLabel)}</p><div class="result-score mt-4">${mainScore}</div>
+   <div class="result-stats">${stats}</div>
+   ${badgesList}
+   <div class="points-breakdown">
+    <div><span>Membaca tuntas (6 segmen)</span><strong>+50</strong></div>
+    <div><span>Skor kuis ${esc(MODES[r.mode].label)}</span><strong>+${resultPoints(r).toLocaleString('id-ID')}</strong></div>
+    <div class="points-total"><span>Total Poin Budaya</span><strong>${points().toLocaleString('id-ID')}</strong></div>
+   </div>
+   <div class="result-actions">${button('quiz-again','Main Lagi Mode Ini','btn-primary','refresh')}${button('lin-to-mode','Ganti Mode Kuis','btn-secondary','quiz')}${button('lin-to-pilih','Pilih Cerita Lain','btn-secondary','book')}</div>
   </div>
  </section></div></section>`;
 }
-function pageHeadingless(){return `<div class="page-heading" style="justify-content:center;text-align:center"><div><h1>Petualangan selesai!</h1><p>Inilah hasil belajarmu, ${esc(lin.name||'Sobat Budaya')}.</p></div></div>`;}
 
-const renders={welcome:welcomeStage,pilih:pilihStage,baca:bacaStage,game:gameStage,kuis:kuisStage,hasil:hasilStage};
-let scrollMemo={};
+/* ---------------- Render ---------------- */
+const renders={welcome:welcomeStage,pilih:pilihStage,baca:bacaStage,mode:modeStage,kuis:kuisStage,hasil:hasilStage};
 function render(opts={}){
  const quiet=!!opts.quiet;
- if(opts.memo||quiet)scrollMemo={game:$('.lin-game')?.scrollTop||0,kuis:$('.lin-kuis')?.scrollTop||0,copy:$('.reader-copy')?.scrollTop||0};
+ let focusKey=null;
+ if(quiet){
+  const a=document.activeElement;
+  if(a?.dataset?.action)focusKey={action:a.dataset.action,id:a.dataset.id,index:a.dataset.index,actor:a.dataset.actor};
+ }
+ const memo={section:$('.lin-stage>section')?.scrollTop||0,copy:$('[data-scroll-key="copy"]')?.scrollTop||0};
+ if(quizTimer)clearInterval(quizTimer);quizTimer=null;
  $('#lin-top').innerHTML=topBar();
- $('#stage').innerHTML=renders[stage]();
- if(quiet){const section=$('#stage').firstElementChild;if(section)section.style.animation='none';}
- document.title=`${STAGES.find(s=>s[0]===stage)[1]} · KIRARA Linear`;
- if(opts.restoreScroll!==false){
-  if(stage==='game')$('.lin-game').scrollTo(0,scrollMemo.game||0);
-  if(stage==='kuis')$('.lin-kuis').scrollTo(0,scrollMemo.kuis||0);
-  if(stage==='baca')$('.reader-copy').scrollTo(0,scrollMemo.copy||0);
+ $('#stage').innerHTML=(renders[stage]||welcomeStage)();
+ if(quiet){const sec=$('#stage').firstElementChild;if(sec)sec.style.animation='none';}
+ document.title=`${(STAGES.find(s=>s[0]===stage)||[])[1]||''} · KIRARA Linear`;
+ if(quiet){
+  const sec=$('#stage').firstElementChild;if(sec)sec.scrollTop=memo.section;
+  const copy=$('[data-scroll-key="copy"]');if(copy)copy.scrollTop=memo.copy;
  }
- if(stage==='game')bindMatchConnections();
- $('#stage').focus({preventScroll:true});
+ if(stage==='kuis')startQuizClock();
+ if(quiet&&focusKey){
+  const sel=`[data-action="${focusKey.action}"]${focusKey.id?`[data-id="${focusKey.id}"]`:''}${focusKey.index!==undefined?`[data-index="${focusKey.index}"]`:''}${focusKey.actor?`[data-actor="${focusKey.actor}"]`:''}`;
+  const el=$(sel);if(el&&!el.disabled){el.focus({preventScroll:true});return;}
+ }
+ if(!quiet)$('#stage').focus({preventScroll:true});
+}
+function goStage(next){
+ stopSpeak();if(next!=='kuis')stopQuizClock();
+ lin.stage=next;persist();stage=next;render();
+ if(next==='baca')maybeSpeak();
 }
 
-let matchCleanup=null,matchClickGuard=null;
-document.addEventListener('pointerdown',()=>{matchClickGuard=null;},{capture:true});
-document.addEventListener('click',e=>{
- if(!matchClickGuard||!e.detail)return;
- const card=e.target.closest('.culture-match,.term-match');
- if(card&&performance.now()<matchClickGuard.until){matchClickGuard=null;e.preventDefault();e.stopImmediatePropagation();}
-},{capture:true});
-function selectCulture(id){
- if(matchCorrect(id)||lin.game.finished)return;
- lin.game.selected=lin.game.selected===id?null:id;
- render({quiet:true});
- if(lin.game.selected)$('.term-match:not(:disabled)')?.focus({preventScroll:true});
-}
-function connectCulture(sourceId,targetId){
- if(!cultures.some(c=>c.id===sourceId)||!cultures.some(c=>c.id===targetId)||lin.game.finished||matchCorrect(sourceId)||lin.game.confirmed.some(key=>lin.game.pairs[key]===targetId))return false;
- for(const key of Object.keys(lin.game.pairs)){
-  if(lin.game.pairs[key]===targetId){delete lin.game.pairs[key];lin.game.errors=lin.game.errors.filter(x=>x!==key);}
- }
- lin.game.pairs[sourceId]=targetId;lin.game.errors=lin.game.errors.filter(x=>x!==sourceId);
-  lin.game.selected=null;lin.game.checked=false;
-  persist();render({quiet:true});
- const next=cultures.find(c=>!matchCorrect(c.id)&&!lin.game.pairs[c.id]);
- const focus=next?$(`[data-action="select-culture"][data-id="${next.id}"]`):$('[data-action="check-game"]');
- focus?.focus({preventScroll:true});
- toast(`${cultures.find(c=>c.id===sourceId).label} terhubung dengan ${cultures.find(c=>c.id===targetId).term}.`);
- return true;
-}
-function bindMatchConnections(){
- matchCleanup?.();matchCleanup=null;
- const svg=document.getElementById('match-lines');if(!svg)return;
- const stageEl=svg.closest('.match-stage'),events=new AbortController(),signal=events.signal;
- let drag=null,frame=0,drawFrame=0;
- const feedback=$('.game-feedback p'),originalFeedback=feedback.textContent;
- const point=pin=>{const p=pin.getBoundingClientRect(),r=svg.getBoundingClientRect();return{x:p.left+p.width/2-r.left,y:p.top+p.height/2-r.top};};
- const rope=(from,to,status)=>{
-  const bend=Math.max(24,Math.abs(to.x-from.x)*.45);
-  const d=`M ${from.x} ${from.y} C ${from.x+bend} ${from.y}, ${to.x-bend} ${to.y}, ${to.x} ${to.y}`;
-  const group=document.createElementNS('http://www.w3.org/2000/svg','g');
-  group.setAttribute('class',`rope ${status}`);
-  for(const layer of ['rope-edge','pair-line','rope-fiber']){
-   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-   path.setAttribute('d',d);path.setAttribute('class',layer);group.append(path);
-  }
-  svg.append(group);
- };
- const draw=()=>{
-  if(!svg.isConnected)return;
-  const rect=svg.getBoundingClientRect();if(!rect.width||!rect.height)return;
-  svg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);svg.replaceChildren();
-  for(const [sourceId,targetId] of Object.entries(lin.game.pairs)){
-   if(drag?.moved&&drag.id===sourceId)continue;
-   const from=$(`[data-source-pin="${sourceId}"]`,stageEl),to=$(`[data-target-pin="${targetId}"]`,stageEl);if(!from||!to)continue;
-   rope(point(from),point(to),matchStatus(sourceId));
-  }
-  if(drag){
-   const target=drag.hover?$('[data-target-pin]',drag.hover):null;
-   const to=target?point(target):{x:Math.max(0,Math.min(rect.width,drag.x-rect.left)),y:Math.max(0,Math.min(rect.height,drag.y-rect.top))};
-   rope(point(drag.pin),to,'is-live');
-   const tip=document.createElementNS('http://www.w3.org/2000/svg','circle');
-   tip.setAttribute('cx',to.x);tip.setAttribute('cy',to.y);tip.setAttribute('r','6');tip.setAttribute('class','rope-tip');svg.append(tip);
-  }
- };
- const scheduleDraw=()=>{if(!drawFrame)drawFrame=requestAnimationFrame(()=>{drawFrame=0;draw();});};
- const targetAt=(x,y)=>{
-  const card=document.elementFromPoint(x,y)?.closest('.term-match');
-  return card&&stageEl.contains(card)&&!card.disabled?card:null;
- };
- const hoverTarget=()=>{
-  if(!drag)return;
-  const next=targetAt(drag.x,drag.y);
-  if(next===drag.hover)return;
-  drag.hover?.classList.remove('drop-target');drag.hover=next;
-  next?.classList.add('drop-target');
-  feedback.textContent=next?`Lepaskan tali untuk menghubungkan ke ${$('.term-name',next).textContent}.`:'Arahkan ujung tali ke kartu nama tradisi di kanan. Escape untuk membatalkan.';
- };
- const clearDrag=()=>{
-  if(!drag)return null;
-  const previous=drag;drag=null;
-  cancelAnimationFrame(frame);frame=0;
-  previous.button.classList.remove('dragging');previous.hover?.classList.remove('drop-target');stageEl.classList.remove('is-dragging');
-  previous.button.setAttribute('aria-pressed',String(lin.game.selected===previous.id));
-  if(previous.pin.hasPointerCapture(previous.pointerId))previous.pin.releasePointerCapture(previous.pointerId);
-  feedback.textContent=originalFeedback;
-  return previous;
- };
- const finishDrag=(e,canceled=false)=>{
-  if(!drag||(e&&e.pointerId!==drag.pointerId))return;
-  if(e){drag.x=e.clientX;drag.y=e.clientY;}
-  const target=canceled?null:targetAt(drag.x,drag.y);
-  const moved=drag.moved||Math.hypot(drag.x-drag.startX,drag.y-drag.startY)>4;
-  const previous=clearDrag();
-  matchClickGuard={until:performance.now()+500};
-  if(canceled){scheduleDraw();toast('Tarikan tali dibatalkan. Pasangan sebelumnya tetap tersimpan.');return;}
-  if(target&&moved){connectCulture(previous.id,target.dataset.id);return;}
-  if(!moved){selectCulture(previous.id);return;}
-  scheduleDraw();toast('Tali belum terpasang. Lepaskan di kartu kanan yang belum terkunci.');
- };
- const tick=()=>{
-  if(!drag)return;
-  hoverTarget();draw();frame=requestAnimationFrame(tick);
- };
- stageEl.addEventListener('pointerdown',e=>{
-  const pin=e.target.closest('[data-source-pin]');
-  if(!pin||e.button!==0||e.isPrimary===false||drag)return;
-  const btn=pin.closest('.culture-match');if(btn.disabled||lin.game.finished)return;
-  e.preventDefault();btn.focus({preventScroll:true});
-  drag={id:pin.dataset.sourcePin,pin,button:btn,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,moved:false,hover:null};
-  pin.setPointerCapture(e.pointerId);btn.classList.add('dragging');btn.setAttribute('aria-pressed','true');stageEl.classList.add('is-dragging');
-  feedback.textContent='Tarik tali ke kartu nama tradisi di kanan. Escape untuk membatalkan.';
-  tick();
- },{signal});
- document.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.pointerId)return;
-  e.preventDefault();drag.x=e.clientX;drag.y=e.clientY;
-  if(Math.hypot(drag.x-drag.startX,drag.y-drag.startY)>4)drag.moved=true;
- },{signal,passive:false});
- document.addEventListener('pointerup',e=>finishDrag(e),{signal});
- document.addEventListener('pointercancel',e=>finishDrag(e,true),{signal});
- stageEl.addEventListener('lostpointercapture',e=>{if(drag?.pointerId===e.pointerId)finishDrag(null,true);},{signal});
- document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape')return;
-  if(drag){e.preventDefault();finishDrag(null,true);}
-   else if(lin.game.selected&&!$('#modal').open){e.preventDefault();lin.game.selected=null;render({quiet:true});toast('Pilihan kartu dibatalkan.');}
- },{signal});
- window.addEventListener('blur',()=>{if(drag)finishDrag(null,true);},{signal});
- window.addEventListener('resize',scheduleDraw,{signal});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&drag)finishDrag(null,true);},{signal});
- $$('img',stageEl).forEach(image=>image.addEventListener('load',scheduleDraw,{signal}));
- const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(scheduleDraw):null;
- observer?.observe(stageEl);scheduleDraw();
- matchCleanup=()=>{clearDrag();events.abort();observer?.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(drawFrame);};
-}
-
+/* ---------------- Aksi ---------------- */
 function validName(input,error){const name=input.value.trim(),ok=name.length>=2;input.setAttribute('aria-invalid',String(!ok));error.textContent=ok?'':'Tulis nama panggilan dengan minimal 2 huruf.';return ok;}
 function startAdventure(){
  const input=$('#lin-name'),error=$('#lin-name-error');
  if(!validName(input,error)){input.focus();return;}
  lin.name=input.value.trim();persist();
- goStage('pilih');
+ goStage(lin.story?(lin.readDone?'mode':'baca'):'pilih');
  toast(`Selamat datang, ${lin.name}! Yuk, pilih kisah favoritmu.`);
 }
-function goStage(next){
- persist();
- stage=next;render();
-}
-
-document.addEventListener('submit',e=>{
- if(e.target.id!=='lin-form')return;
- e.preventDefault();startAdventure();
-});
+document.addEventListener('submit',e=>{if(e.target.id==='lin-form'){e.preventDefault();startAdventure();}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.id==='lin-name'){e.preventDefault();startAdventure();}
  if(e.key==='Escape'&&$('#modal').open)closeModal();
 });
 
-setInterval(()=>{
- if(stage==='game'&&!lin.game.finished){lin.game.elapsed++;const n=$('#game-time');if(n)n.textContent=time(lin.game.elapsed);persist();}
- if(stage==='kuis'&&!lin.quiz.finished){lin.quiz.elapsed++;const n=$('#quiz-time');if(n)n.textContent=time(lin.quiz.elapsed);persist();}
-},1000);
-
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-action]');if(!target||target.disabled)return;
  const action=target.dataset.action,id=target.dataset.id;
  switch(action){
- case'lin-start':startAdventure();break;
- case'lin-back':goStage(BACK_MAP[stage]||'welcome');break;
- case'lin-back-welcome':goStage('welcome');break;
- case'lin-pilih-story':{
-  lin.story=id;lin.game=freshGame();lin.quiz=freshQuiz();lin.lastResult=null;lin.readDone=false;
-  persist();goStage('baca');
-  toast(`Kisah ${story().title} dipilih. Selamat membaca!`);break;
- }
- case'lin-to-game':lin.readDone=true;lin.game=freshGame();persist();goStage('game');break;
- case'lin-to-kuis':lin.quiz=freshQuiz();persist();goStage('kuis');break;
-  case'text-size':lin.largeText=!lin.largeText;persist();render({quiet:true});break;
- case'select-culture':selectCulture(id);break;
- case'select-term':{
-  if(!lin.game.selected){toast('Pilih kartu budaya di sebelah kiri terlebih dahulu.');return;}
-  connectCulture(lin.game.selected,id);break;
- }
-  case'check-game':{
-   if(Object.keys(lin.game.pairs).length<5)return;
-   lin.game.checked=true;lin.game.selected=null;
-   lin.game.confirmed=cultures.filter(c=>lin.game.pairs[c.id]===c.id).map(c=>c.id);
-   lin.game.errors=cultures.filter(c=>lin.game.pairs[c.id]!==c.id).map(c=>c.id);
-   if(lin.game.confirmed.length===5)lin.game.finished=true;
-   persist();render({quiet:true});break;
-  }
- case'reset-game':if(Object.keys(lin.game.pairs).length)modal('Mulai ulang permainan?','<p>Pasangan pada permainan ini akan dikosongkan.</p>',button('close-modal','Batal','btn-secondary')+button('confirm-reset-game','Mulai Ulang','btn-primary','refresh'));else{lin.game=freshGame();persist();render();}break;
- case'confirm-reset-game':closeModal();lin.game=freshGame();persist();render();break;
- case'game-hint':modal('Cara bermain','<ol><li>Tahan pin di sisi kanan kartu gambar, lalu <strong>tarik talinya</strong> dengan jari atau mouse.</li><li>Arahkan ujung tali ke kartu nama tradisi di kolom kanan, lalu lepaskan.</li><li>Pasangkan kelima kartu, lalu tekan <strong>Periksa Jawaban</strong>. Pasangan benar terkunci.</li><li>Tarik ulang pin pada pasangan <strong>Coba lagi</strong> untuk memperbaikinya.</li></ol><p>Alternatif: ketuk kartu kiri lalu kartu kanan.</p>');break;
-  case'quiz-answer':if(lin.quiz.revealed)break;lin.quiz.answer=Number(target.dataset.index);persist();render({quiet:true});break;
-  case'quiz-doubt':lin.quiz.doubt=!lin.quiz.doubt;lin.quiz.review=false;persist();render({quiet:true});break;
- case'quiz-next':{
-  if(lin.quiz.answer===null||lin.quiz.revealed)break;
-  if(lin.quiz.doubt&&!lin.quiz.review){lin.quiz.review=true;}
-  else{
-   const q=questions()[lin.quiz.index];
-   lin.quiz.answers[lin.quiz.index]=lin.quiz.answer===q.correct;
-   lin.quiz.revealed=true;
-   if(lin.quiz.index===questions().length-1){
-    lin.quiz.finished=true;
-    const correct=lin.quiz.answers.filter(Boolean).length,score=Math.round(correct/questions().length*100);
-    lin.lastResult={kind:'quiz',score,correct,total:questions().length,elapsed:lin.quiz.elapsed};
-   }
-  }
-  persist();render({quiet:true});break;
- }
- case'quiz-advance':{
-  if(!lin.quiz.revealed)break;
-  if(lin.quiz.finished){persist();goStage('hasil');break;}
-  lin.quiz.index++;lin.quiz.answer=null;lin.quiz.revealed=false;lin.quiz.doubt=false;lin.quiz.review=false;
-  persist();
-  goStage(lin.quiz.finished?'hasil':'kuis');break;
- }
- case'lin-restart':lin={...defaults()};persist();stage='welcome';render();toast('Petualangan dimulai dari awal. Semangat, Sobat Budaya!');break;
- case'lin-finish':stage='welcome';render();toast('Progresmu tersimpan di perangkat ini. Sampai jumpa, Sakaleh!');break;
- case'close-modal':closeModal();break;
- case'help':modal('Bantuan KIRARA Linear','<p>Ikuti alurnya: pilih cerita, baca kisahnya, selesaikan Mini Game, jawab Kuis, lalu lihat hasil akhir. Gunakan tombol besar Sebelumnya dan Lanjut untuk berpindah tahap.</p>');break;
+  case 'lin-start':startAdventure();break;
+  case 'lin-back':goStage(BACK_MAP[stage]||'welcome');break;
+  case 'lin-home':goStage('welcome');toast('Kembali ke halaman awal. Progresmu tetap tersimpan di perangkat ini.');break;
+  case 'toggle-audio':{
+   lin.audioOn=!lin.audioOn;persist();
+   if(!lin.audioOn)stopSpeak();
+   render({quiet:true});
+   toast(lin.audioOn?'Audio ON. Tekan tombol Dengarkan untuk memutar narasi.':'Audio OFF. Kamu bisa membaca dalam diam.');
+   break;}
+  case 'toggle-fullscreen':{
+   try{
+    if(document.fullscreenElement)document.exitFullscreen();
+    else{const p=document.documentElement.requestFullscreen?.();if(p&&p.catch)p.catch(()=>toast('Layar penuh tidak tersedia di perangkat ini.'));}
+   }catch(err){toast('Layar penuh tidak tersedia di perangkat ini.');}
+   break;}
+  case 'voice-toggle':if(speaking)stopSpeak();else{speakSegment();}break;
+  case 'lin-pilih-story':{
+   const changed=lin.story!==id;
+   lin.story=id;lin.segIndex=0;lin.segReached=0;lin.readDone=false;lin.quizRun=null;lin.lastResult=null;if(changed)lin.setup=freshSetup();
+   persist();goStage('baca');
+   toast(`Kisah ${story().title} dipilih. Selamat membaca!`);
+   break;}
+  case 'seg-next':{
+   stopSpeak();
+   lin.segIndex=Math.min(story().segments.length-1,lin.segIndex+1);
+   lin.segReached=Math.max(lin.segReached,lin.segIndex);persist();render();maybeSpeak();break;}
+  case 'seg-prev':{
+   stopSpeak();
+   lin.segIndex=Math.max(0,lin.segIndex-1);persist();render();maybeSpeak();break;}
+  case 'seg-goto':{
+   const ix=Number(target.dataset.index);
+   if(Number.isNaN(ix)||ix>lin.segReached||ix===lin.segIndex)break;
+   stopSpeak();lin.segIndex=ix;persist();render();maybeSpeak();break;}
+  case 'seg-finish':{
+   lin.readDone=true;lin.segReached=story().segments.length-1;persist();
+   goStage('mode');
+   toast('Cerita selesai dibaca! Kuis evaluasi kini terbuka.');
+   break;}
+  case 'vocab-open':{
+   const entry=vocabEntry(story(),target.dataset.term);
+   if(!entry){toast('Arti kata ini belum tersedia di kamus.');break;}
+   modal(entry.term.toLowerCase(),`<p class="vocab-modal-art">${esc(entry.arti)}</p><blockquote class="vocab-modal-example"><strong>Contoh kalimat:</strong> ${esc(entry.contoh)}</blockquote>`,button('close-modal','Mengerti','btn-primary','check'));
+   break;}
+  case 'mode-select':lin.setup.mode=id;persist();render({quiet:true});break;
+  case 'diff-select':lin.setup.difficulty=id;persist();render({quiet:true});break;
+  case 'quiz-start':startQuiz();break;
+  case 'quiz-answer':answerQuiz(target.dataset.actor||'player',Number(target.dataset.index));break;
+  case 'quiz-next-round':nextRound();break;
+  case 'quiz-again':{
+   if(lin.lastResult){lin.setup.mode=lin.lastResult.mode;lin.setup.difficulty=lin.lastResult.difficulty;}
+   startQuiz();break;}
+  case 'lin-to-mode':goStage('mode');break;
+  case 'lin-to-pilih':goStage('pilih');break;
+  case 'close-modal':closeModal();break;
+  case 'help':modal('Bantuan KIRARA Linear','<p>Ikuti alurnya: pilih cerita, baca keenam segmennya (boleh dengarkan narasinya dan ketuk kata bergaris bawah untuk Kamus Pop-Up), lalu Kuis terbuka dengan 3 mode: Individu, VS Robot, dan Balapan Estafet dua tim. Gunakan tombol Sebelumnya dan Berikutnya untuk berpindah.</p>');break;
  }
 });
 
+if('speechSynthesis' in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{};}catch(e){}}
 render();
