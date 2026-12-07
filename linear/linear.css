@@ -92,9 +92,12 @@ body.linear-mode .guide{padding:var(--s4)}
 .lin-reader-footer .reading-progress{flex:1;min-width:0}
 
 /* Pilih cerita */
-.lin-pilih{display:grid;place-items:start center;overflow:auto;padding:var(--s6) var(--s6)}
-.lin-pilih-wrap{width:100%;max-width:1440px;margin:auto}
-.lin-pilih .story-media{min-height:224px}
+.lin-pilih{display:grid;place-items:start center;overflow:auto;padding:var(--s4) var(--s6)}
+.lin-pilih-wrap{width:100%;max-width:1680px;margin:auto}
+.lin-pilih .story-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lin-pilih .story-media{min-height:150px}
+.lin-pilih .story-body{gap:var(--s3)}
+.lin-pilih .story-body h2{min-height:0}
 .lin-pilih .story-media img{width:100%;height:auto;object-fit:contain;background:transparent}
 .lin-pilih .story-card.is-chosen{border:3px solid var(--primary)}
 .lin-pilih .story-body .btn{width:100%;justify-content:center}
@@ -213,6 +216,7 @@ body.linear-mode .result-guide img{width:200px}
  .lin-welcome{display:grid}
  .lin-welcome .scene-companion{display:none}
  .mode-grid,.race-grid,.quiz-single-grid{grid-template-columns:1fr}
+ .lin-pilih .story-grid{grid-template-columns:1fr}
  body.linear-mode .btn{min-height:52px;font-size:17px}
  body.linear-mode .quiz-option{min-height:72px;font-size:19px}
  .seg-article{font-size:22px}

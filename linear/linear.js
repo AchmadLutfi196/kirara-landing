@@ -34,7 +34,7 @@ const icons={
  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" />',
 };
 const icon=name=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]||icons.info}</svg>`;
-const dims={logo:[165,127],sakera:[311,315],marlena:[231,230],'potre-koneng':[368,206],'ke-lesap':[365,206],cakraningrat:[736,412]};
+const dims={logo:[165,127],sakera:[311,315],marlena:[231,230],'potre-koneng':[368,206],'ke-lesap':[365,206],cakraningrat:[768,432],jokotole:[369,206]};
 const img=(name,alt,cls='od-media')=>{const d=dims[name]||[640,360];return `<img src="assets/${name}.png" alt="${esc(alt)}" width="${d[0]}" height="${d[1]}" class="${cls}" loading="lazy">`;};
 const button=(action,text,cls='btn-secondary',ic='',extra='')=>`<button type="button" class="btn ${cls}" data-action="${action}" ${extra}>${ic?icon(ic):''}<span>${text}</span></button>`;
 const badge=(text,cls='',ic='')=>`<span class="badge ${cls}">${ic?icon(ic):''}${text}</span>`;
@@ -51,7 +51,8 @@ const STORIES=(window.KIRARA_CONTENT?.stories||[]);
 const STORY_DESC={
  'ke-lesap':'Pemuda dari Bangkalan yang berani membela rakyat dari penindasan upeti.',
  'potre-koneng':'Putri Sumenep yang sabar, adil, dan bijaksana menjaga kedamaian keraton.',
- 'cakraningrat':'Adipati Madura barat yang memimpin dengan amanah, keadilan, dan musyawarah.'
+ 'cakraningrat':'Adipati Madura barat yang memimpin dengan amanah, keadilan, dan musyawarah.',
+ 'jokotole':'Ksatria sakti putra Potre Koneng yang rendah hati, dermawan, dan membela keadilan dengan cemeti sakti serta kuda bersayap Si Giga.'
 };
 const story=()=>STORIES.find(s=>s.id===lin.story)||STORIES[0];
 const questions=()=>story().questions||[];
@@ -161,7 +162,7 @@ function welcomeStage(){
 function pilihStage(){
  const s=story();
  return `<section class="lin-pilih"><div class="lin-pilih-wrap">
- ${pageHeading('Pilih ceritamu, mulai petualangan.',`Halo ${esc(lin.name)}, pilih bebas salah satu kisah rakyat Madura. Setiap cerita dibaca dalam 6 segmen pendek, ada kamus pop-up dan narasi suara.`,badge(lin.story?'Kisah terpilih · '+esc(s.title):'3 kisah tersedia','terra','book'))}
+ ${pageHeading('Pilih ceritamu, mulai petualangan.',`Halo ${esc(lin.name)}, pilih bebas salah satu kisah rakyat Madura. Setiap cerita dibaca dalam 6 segmen pendek, ada kamus pop-up dan narasi suara.`,badge(lin.story?'Kisah terpilih · '+esc(s.title):STORIES.length+' kisah tersedia','terra','book'))}
  <div class="od-grid story-grid">${STORIES.map(x=>{const chosen=lin.story===x.id;return `<article class="card story-card ${chosen?'is-chosen':''}"><div class="story-media">${img(x.cardImage,x.title)}</div><div class="story-body"><div class="story-meta"><span>${icon('pin')}${esc(x.origin)}</span><span>${icon('clock')}${x.minutes} menit · 6 segmen</span></div><h2>${esc(x.title)}</h2><p><strong>${esc(x.subtitle)}.</strong> ${esc(STORY_DESC[x.id]||x.theme||'')}</p><div class="story-meta"><span class="story-reward">${icon('star')}+50 Poin Budaya</span></div>${button('lin-pilih-story',chosen?'Baca Ulang Kisah Ini':'Pilih Kisah Ini',chosen?'btn-secondary':'btn-primary','book',`data-id="${x.id}"`)}</div></article>`;}).join('')}</div>
  <div class="mt-6">${guide('sakera',lin.story?'Kamu sudah memilih. Tekan tombol untuk membaca ulang atau ganti kisah.':'Pilih cerita paling menarik menurutmu! Ketuk kata bergaris bawah saat membaca untuk melihat artinya di Kamus Pop-Up.')}</div>
  </div></section>`;

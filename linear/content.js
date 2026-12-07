@@ -756,6 +756,256 @@ window.KIRARA_CONTENT={
      "explanation": "Penerapan nilai keadilan, amanah, dan musyawarah dalam kerja kelompok STAD di kelas."
     }
    ]
+  },
+  {
+   "id": "jokotole",
+   "title": "Jokotole & Kuda Si Giga",
+   "subtitle": "Ksatria Sakti Pembela Keadilan",
+   "origin": "Sumenep",
+   "minutes": 7,
+   "cardImage": "jokotole",
+   "readerImage": "jokotole",
+   "segments": [
+    {
+     "title": "Putra Potre Koneng dari Sumenep",
+     "visual": "Latar Keraton Sumenep yang megah. Tampak Jokotole kecil, putra Potre Koneng dan Adipoday, dipeluk ibundanya dengan penuh kasih sayang.",
+     "text": "Jokotole adalah putra dari Putri Potre Koneng dan Adipoday. Sejak kecil, ia tumbuh menjadi anak yang kuat dan pemberani. Meski lahir dari keluarga bangsawan, ia diajarkan bahwa seorang ksatria sejati harus rendah hati dan dermawan kepada siapa pun, bukan hanya kepada kaum bangsawan.",
+     "vocab": [
+      "ksatria",
+      "dermawan"
+     ]
+    },
+    {
+     "title": "Diasuh Empu Kelleng di Desa Majungan",
+     "visual": "Latar bengkel pandai besi tradisional di Desa Majungan. Empu Kelleng yang bijaksana mengasuh dan mendidik Jokotole kecil dengan penuh hormat dan kasih sayang.",
+     "text": "Sejak kecil, Jokotole diasuh oleh Empu Kelleng, seorang pandai besi sakti yang jujur dan bijaksana, di Desa Majungan. Di sana ia dididik untuk rajin bekerja, menghormati orang tua, dan tidak cepat marah. Empu Kelleng memperlakukannya seperti anak sendiri dan menempa wataknya menjadi kuat serta sabar.",
+     "vocab": [
+      "diasuh",
+      "pandai besi"
+     ]
+    },
+    {
+     "title": "Tumbuh Kuat, Rendah Hati, dan Dermawan",
+     "visual": "Jokotole remaja membantu warga Desa Majungan mengangkat kayu dan memperbaiki rumah yang rusak, dengan senyum tulus dan penuh semangat.",
+     "text": "Beranjak remaja, Jokotole dikenal memiliki kekuatan yang luar biasa. Namun, kesaktiannya tidak membuatnya sombong. Ia justru gemar membantu warga, mengangkat barang berat, dan menolong siapa pun yang kesusahan. Hatinya sangat dermawan, sehingga warga Majungan menyayanginya seperti keluarga sendiri.",
+     "vocab": [
+      "kesaktian",
+      "sombong"
+     ]
+    },
+    {
+     "title": "Pusaka Cemeti Sakti dari Empu Kelleng",
+     "visual": "Di bengkel pandai besi, Empu Kelleng menyerahkan pusaka cemeti sakti yang bercahaya kepada Jokotole dewasa dengan penuh hormat.",
+     "text": "Ketika beranjak dewasa, Empu Kelleng mempercayakan sebuah pusaka berharga kepadanya: cemeti sakti. Cemeti adalah cambuk pusaka yang hanya boleh digunakan untuk menegakkan keadilan dan melindungi yang lemah. Dengan menerima pusaka itu, Jokotole berjanji tidak akan menggunakannya untuk menyakiti tanpa alasan yang benar.",
+     "vocab": [
+      "pusaka",
+      "cemeti"
+     ]
+    },
+    {
+     "title": "Si Giga, Kuda Bersayap yang Setia",
+     "visual": "Jokotole menunggangi Si Giga, kuda putih bersayap yang gagah, terbang melintasi langit senja di atas desa dan keraton.",
+     "text": "Tak lama kemudian, Jokotole mendapat hadiah istimewa seekor kuda bersayap bernama Si Giga. Dengan menunggangi Si Giga, ia dapat terbang cepat melintasi desa dan kerajaan untuk menolong orang yang membutuhkan. Kuda gagah itu menjadi sahabat setianya dalam membela keadilan di mana pun berada.",
+     "vocab": [
+      "bersayap",
+      "menunggangi"
+     ]
+    },
+    {
+     "title": "Membantu Membangun Gerbang Majapahit",
+     "visual": "Jokotole dan Si Giga membantu para pekerja membangun pintu gerbang megah Kerajaan Majapahit; warga bersorak gembira di bawahnya.",
+     "text": "Dengan ketulusan dan keberaniannya, Jokotole membantu membangun pintu gerbang Kerajaan Majapahit yang megah agar kokoh berdiri. Kisahnya mengajarkan kita bahwa kekuatan sejati bukanlah untuk menaklukkan yang lemah, melainkan untuk menegakkan keadilan dan melindungi sesama. Itulah sebabnya nama Jokotole dikenang hingga kini.",
+     "vocab": [
+      "gerbang",
+      "menaklukkan"
+     ]
+    }
+   ],
+   "vocab": {
+    "Ksatria": {
+     "term": "Ksatria",
+     "arti": "Pejuang atau panglima yang gagah berani dan membela kebenaran.",
+     "contoh": "Jokotole tumbuh menjadi seorang ksatria yang membela rakyat kecil."
+    },
+    "Dermawan": {
+     "term": "Dermawan",
+     "arti": "Suka memberi dan menolong orang lain dengan ikhlas.",
+     "contoh": "Karena hatinya dermawan, Jokotole selalu berbagi makanan kepada warga yang membutuhkan."
+    },
+    "Diasuh": {
+     "term": "Diasuh",
+     "arti": "Dirawat dan dididik oleh orang lain, bukan oleh orang tua kandung sendiri.",
+     "contoh": "Sejak kecil Jokotole diasuh oleh Empu Kelleng di Desa Majungan."
+    },
+    "Pandai besi": {
+     "term": "Pandai besi",
+     "arti": "Pengrajin yang membuat dan menempa perkakas atau senjata dari besi.",
+     "contoh": "Empu Kelleng adalah pandai besi yang jujur dan bijaksana."
+    },
+    "Kesaktian": {
+     "term": "Kesaktian",
+     "arti": "Kekuatan atau kemampuan istimewa yang melebihi kekuatan biasa manusia.",
+     "contoh": "Kesaktian Jokotole dipakai untuk membantu warga, bukan untuk menyombongkan diri."
+    },
+    "Sombong": {
+     "term": "Sombong",
+     "arti": "Merasa diri paling hebat dan memandang rendah orang lain.",
+     "contoh": "Walaupun sangat kuat, Jokotole tidak pernah sombong kepada siapa pun."
+    },
+    "Pusaka": {
+     "term": "Pusaka",
+     "arti": "Benda berharga dan bertuah yang diwariskan atau dijaga turun-temurun.",
+     "contoh": "Cemeti sakti itu adalah pusaka yang dipercayakan Empu Kelleng kepada Jokotole."
+    },
+    "Cemeti": {
+     "term": "Cemeti",
+     "arti": "Cambuk pusaka yang digunakan sebagai senjata atau alat kekuasaan.",
+     "contoh": "Jokotole menerima cemeti sakti sebagai tanda kepercayaan sang guru."
+    },
+    "Bersayap": {
+     "term": "Bersayap",
+     "arti": "Memiliki sayap, sehingga dapat terbang.",
+     "contoh": "Si Giga adalah kuda bersayap yang dapat terbang mengelilingi desa."
+    },
+    "Menunggangi": {
+     "term": "Menunggangi",
+     "arti": "Duduk dan menaiki hewan atau kendaraan untuk pergi ke suatu tempat.",
+     "contoh": "Jokotole menunggangi Si Giga untuk menolong warga yang kesusahan."
+    },
+    "Gerbang": {
+     "term": "Gerbang",
+     "arti": "Pintu masuk besar pada batas kawasan, kerajaan, atau kota.",
+     "contoh": "Para pekerja membangun gerbang Majapahit yang megah dan kokoh."
+    },
+    "Menaklukkan": {
+     "term": "Menaklukkan",
+     "arti": "Mengalahkan dan membuat tunduk pihak lain.",
+     "contoh": "Kekuatan sejati tidak dipakai untuk menaklukkan yang lemah."
+    }
+   },
+   "theme": "Kekuatan untuk Keadilan dan Melindungi Sesama",
+   "questions": [
+    {
+     "level": "Literal",
+     "question": "Siapakah ayah dari Jokotole?",
+     "options": [
+      "Empu Kelleng",
+      "Adipoday",
+      "Empu Supa",
+      "Raden Wijaya"
+     ],
+     "correct": 1,
+     "explanation": "Segmen 1 menyebutkan Jokotole adalah putra dari Putri Potre Koneng dan Adipoday."
+    },
+    {
+     "level": "Literal",
+     "question": "Di desa manakah Jokotole kecil diasuh dan dididik?",
+     "options": [
+      "Keraton Sumenep",
+      "Bangkalan",
+      "Desa Majungan",
+      "Kota Majapahit"
+     ],
+     "correct": 2,
+     "explanation": "Segmen 2 menyebutkan Jokotole diasuh oleh Empu Kelleng di Desa Majungan."
+    },
+    {
+     "level": "Literal",
+     "question": "Apa nama kuda bersayap yang menjadi sahabat Jokotole?",
+     "options": [
+      "Si Giga",
+      "Si Jalak",
+      "Sembrani",
+      "Gagak Rimang"
+     ],
+     "correct": 0,
+     "explanation": "Segmen 5 menyebutkan kuda bersayap hadiah istimewa Jokotole bernama Si Giga."
+    },
+    {
+     "level": "Interpretatif",
+     "question": "Mengapa Jokotole tidak menjadi sombong walaupun memiliki kekuatan luar biasa?",
+     "options": [
+      "Karena ia tidak menyadari kekuatannya sendiri",
+      "Karena warga memujinya setiap hari",
+      "Karena Si Giga selalu menemaninya terbang",
+      "Karena ia dididik rendah hati dan diajarkan memakai kekuatan untuk menolong"
+     ],
+     "correct": 3,
+     "explanation": "Segmen 1 dan 3 menunjukkan Jokotole dididik rendah hati dan memakai kesaktiannya untuk membantu warga."
+    },
+    {
+     "level": "Interpretatif",
+     "question": "Apa pesan Empu Kelleng tentang penggunaan cemeti sakti?",
+     "options": [
+      "Cemeti boleh dipakai untuk menakut-nakuti warga",
+      "Cemeti hanya untuk menegakkan keadilan dan melindungi yang lemah",
+      "Cemeti harus disimpan dan tidak boleh dipakai sama sekali",
+      "Cemeti dipakai untuk berlomba dengan kuda lain"
+     ],
+     "correct": 1,
+     "explanation": "Segmen 4 menyebutkan cemeti sakti hanya boleh digunakan untuk menegakkan keadilan dan melindungi yang lemah."
+    },
+    {
+     "level": "Interpretatif",
+     "question": "Bagaimana sifat Jokotole terhadap warga di sekitarnya?",
+     "options": [
+      "Ia hanya menolong keluarga bangsawan saja",
+      "Ia menjauhi warga agar tidak diganggu",
+      "Ia dermawan dan gemar membantu siapa pun yang kesusahan",
+      "Ia memerintahkan warga mengerjakan semua tugasnya"
+     ],
+     "correct": 2,
+     "explanation": "Segmen 3 menggambarkan Jokotole gemar membantu warga dan hatinya sangat dermawan."
+    },
+    {
+     "level": "Interpretatif",
+     "question": "Mengapa Si Giga sangat berharga bagi Jokotole?",
+     "options": [
+      "Karena Si Giga membantunya cepat tiba menolong orang di tempat yang jauh",
+      "Karena Si Giga membuat Jokotole terkenal di seluruh negeri",
+      "Karena Si Giga dapat berbicara dan memberi nasihat",
+      "Karena Si Giga membawa hadiah untuk Jokotole setiap hari"
+     ],
+     "correct": 0,
+     "explanation": "Segmen 5 menyebutkan dengan menunggangi Si Giga, Jokotole dapat terbang cepat menolong orang yang membutuhkan."
+    },
+    {
+     "level": "Kritis",
+     "question": "Jika Jokotole memakai kesaktiannya untuk menaklukkan yang lemah, apa yang akan terjadi pada pesan cerita ini?",
+     "options": [
+      "Pesan cerita menjadi lebih kuat dan menarik",
+      "Tidak ada perubahan pada pesan cerita",
+      "Warga akan semakin menghormati Jokotole",
+      "Pesan cerita menjadi rusak, karena kekuatan sejati adalah untuk melindungi, bukan menaklukkan"
+     ],
+     "correct": 3,
+     "explanation": "Segmen 6 menegaskan kekuatan sejati bukanlah untuk menaklukkan yang lemah, melainkan untuk menegakkan keadilan dan melindungi sesama."
+    },
+    {
+     "level": "Kritis",
+     "question": "Perilaku mana yang menunjukkan Jokotole memahami ajaran gurunya?",
+     "options": [
+      "Memamerkan cemeti sakti di hadapan warga",
+      "Membantu membangun gerbang Majapahit dengan tulus tanpa pamrih",
+      "Menggunakan Si Giga untuk terbang mengelilingi negeri",
+      "Menolak membantu warga yang bukan keluarganya"
+     ],
+     "correct": 1,
+     "explanation": "Segmen 6 menunjukkan Jokotole membantu membangun gerbang Majapahit dengan ketulusan dan keberanian, sejalan dengan ajaran Empu Kelleng."
+    },
+    {
+     "level": "Kreatif",
+     "question": "Jika kamu mempunyai sahabat seperti Si Giga yang bisa terbang, pertolongan pertama apa yang paling sesuai dengan sifat Jokotole?",
+     "options": [
+      "Terbang keliling hanya untuk bersenang-senang saja",
+      "Segera menolong warga yang rumahnya tertimpa kesulitan",
+      "Memamerkan kemampuan terbang kepada semua teman",
+      "Berlomba terbang siapa paling cepat tanpa tujuan"
+     ],
+     "correct": 1,
+     "explanation": "Sifat Jokotole adalah dermawan dan gemar menolong. Maka pertolongan pertama yang sesuai adalah menolong warga yang sedang kesusahan."
+    }
+   ]
   }
  ]
 };
