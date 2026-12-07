@@ -361,7 +361,7 @@ function singleKuisStage(){
  const aside=isBot?'':`<aside class="quiz-guide card">${img('sakera','Sakera mendampingi kuis')}<div class="od-stack gap-4 wide"><h2>Kamu pasti bisa!</h2><p>Ingat kembali kisah ${esc(story().title)} yang baru kamu baca.</p>${progress(Math.round(run.pos/10*100),'Pertanyaan',(run.pos+1)+' dari 10')}<p class="quiz-live-score">${icon('star')} Skor sementara <strong>${run.score}</strong></p></div></aside>`;
  return `<section class="lin-kuis"><div class="quiz-wrap">
  ${versus}
- <div class="quiz-single-grid">${aside}
+ <div class="quiz-single-grid${isBot?' is-versus':''}">${aside}
   <section class="card quiz-main">
    <div class="od-cluster between">${badge(`${MODES[run.mode].label} · ${DIFFS[run.difficulty].label}`,'gold','quiz')}${timerHTML('player',run.seconds)}</div>
    <p class="small muted mt-4">Soal ${run.pos+1} dari 10 · ${esc(q.level)}</p>

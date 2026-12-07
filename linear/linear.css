@@ -139,6 +139,7 @@ body.linear-mode .guide{padding:var(--s4)}
 .lin-kuis{display:grid;place-items:start center;padding:var(--s6) var(--s6);overflow:auto}
 .quiz-wrap{width:100%;max-width:1440px;display:grid;gap:var(--s4)}
 .quiz-single-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--s6);align-items:start}
+.quiz-single-grid.is-versus{grid-template-columns:minmax(0,1fr)}
 .quiz-guide{padding:var(--s6);display:grid;gap:var(--s3);justify-items:center;text-align:center}
 .quiz-guide img{width:150px}
 .quiz-live-score{display:flex;align-items:center;gap:8px;font-size:18px}
