@@ -3,26 +3,37 @@
 const $=(s,p=document)=>p.querySelector(s);
 const $$=(s,p=document)=>[...p.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Ikon: subset Lucide Icons (https://lucide.dev, Lisensi ISC) — SVG inline 24x24 stroke 2 rounded,
+   selaras design system KIRARA. Disimpan lokal (tanpa CDN) agar tetap jalan offline di smartboard. */
 const icons={
- arrow:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6-6-6 6 6 6',close:'m6 6 12 12M6 18 18 6',
- book:'M12 5v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2Z',
- quiz:'M8 3h8l4 4v14H4V3h4Zm8 0v5h4M9 12a3 3 0 1 1 4 3v1m-1 3h.01',
- user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
- star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z',
- clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',pin:'M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
- check:'m5 12 4 4L19 6',circlecheck:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-14 0 3 3 7-7',
- info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v6m0-10h.01',
- trophy:'M8 3h8v7a4 4 0 0 1-8 0V3Zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-4 2h8',
- sound:'M11 4 6 8H3v8h3l5 4V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
- soundOff:'M11 4 6 8H3v8h3l5 4V4Zm4 5 5 6m0-6-5 6',
- play:'m8 4 12 8-12 8Z',pause:'M9 5v14M15 5v14',refresh:'M3 10a9 9 0 1 1 2 8M3 3v7h7',help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3v2m-1 3h.01',home:'m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10',
- expand:'M4 4h6M4 4v6m16-6h-6m6 0v6M4 20h6m-6 0v-6m16 6h-6m6 0v-6',
- bot:'M4 11a7 7 0 0 1 14 0v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5Zm8-7v3M8 14h.01M16 14h.01M8 17h8',
- users:'M9 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm9 8a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4M16.5 11a3.5 3.5 0 0 0-1-6.7M17 15a4 4 0 0 1 4 4',
- flag:'M5 21V4m0 1h12l-3 4 3 4H5',
- lock:'M7 11V8a5 5 0 0 1 10 0v3m-13 0h16v10H4V11Zm8 4v3'
+ arrow:'<path d="M5 12h14" /> <path d="m12 5 7 7-7 7" />',
+ back:'<path d="m12 19-7-7 7-7" /> <path d="M19 12H5" />',
+ book:'<path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />',
+ bot:'<path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" />',
+ check:'<path d="M20 6 9 17l-5-5" />',
+ circlecheck:'<path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" />',
+ clock:'<circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" />',
+ close:'<path d="M18 6 6 18" /> <path d="m6 6 12 12" />',
+ expand:'<path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" />',
+ flag:'<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />',
+ help:'<circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" />',
+ home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
+ info:'<circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" />',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" />',
+ pause:'<rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" />',
+ pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" />',
+ play:'<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />',
+ quiz:'<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" />',
+ refresh:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" />',
+ sound:'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />',
+ soundOff:'<path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /> <path d="m16.5 14.5 5-5" /> <path d="m16.5 9.5 5 5" />',
+ star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />',
+ timer:'<line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" />',
+ trophy:'<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />',
+ user:'<circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" />',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" />',
 };
-const icon=name=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]||icons.info}"/></svg>`;
+const icon=name=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]||icons.info}</svg>`;
 const dims={logo:[165,127],sakera:[311,315],marlena:[231,230],'potre-koneng':[368,206],'ke-lesap':[365,206],cakraningrat:[736,412]};
 const img=(name,alt,cls='od-media')=>{const d=dims[name]||[640,360];return `<img src="assets/${name}.png" alt="${esc(alt)}" width="${d[0]}" height="${d[1]}" class="${cls}" loading="lazy">`;};
 const button=(action,text,cls='btn-secondary',ic='',extra='')=>`<button type="button" class="btn ${cls}" data-action="${action}" ${extra}>${ic?icon(ic):''}<span>${text}</span></button>`;
@@ -213,7 +224,7 @@ function modeStage(){
   <div class="cfg-selected" aria-live="polite">${esc(MODES[su.mode].label)}</div>
   <p class="config-label">Tingkat Kesulitan</p>
   <div class="cfg-row">${Object.entries(DIFFS).map(([id,x])=>`<button type="button" class="cfg-btn ${su.difficulty===id?'is-selected':''}" data-action="diff-select" data-id="${id}" aria-pressed="${su.difficulty===id}">${esc(x.label)}</button>`).join('')}</div>
-  <p class="config-note">${icon('clock')}<span>${esc(d.desc)}${su.mode==='bot'?' Robot menjawab '+Math.round(DIFFS[su.difficulty].botAcc*100)+'% tepat dan bergerak otomatis.':''}${su.mode==='race'?' Kedua tim menjawab bersamaan, 5 soal untuk tiap tim.':''} Jawaban benar = 100 poin + bonus kecepatan.</span></p>
+  <p class="config-note">${icon('timer')}<span>${esc(d.desc)}${su.mode==='bot'?' Robot menjawab '+Math.round(DIFFS[su.difficulty].botAcc*100)+'% tepat dan bergerak otomatis.':''}${su.mode==='race'?' Kedua tim menjawab bersamaan, 5 soal untuk tiap tim.':''} Jawaban benar = 100 poin + bonus kecepatan.</span></p>
   <button type="button" class="btn btn-primary cfg-start" data-action="quiz-start">${icon('play')}<span>Mulai Kuis · ${esc(MODES[su.mode].label)}</span></button>
  </section>
  <div class="lin-mode-footer">${button('lin-back','Kembali ke Cerita','btn-secondary stage-back','back')}${guide('sakera','Ingat-ingat lagi isi cerita tadi ya. Tidak apa-apa kalau keliru, yang penting berani mencoba!',true)}</div>
@@ -333,7 +344,7 @@ function answerQuiz(actor,index){
 
 /* ---------------- Kuis: tampilan ---------------- */
 function timerHTML(actor,seconds){
- return `<div class="quiz-timer"><span class="timer-num">${icon('clock')}<strong data-timer-for="${actor}">${seconds}</strong><small>detik</small></span><div class="timer-track"><div class="timer-fill" data-timer-bar-for="${actor}" style="width:100%"></div></div></div>`;
+ return `<div class="quiz-timer"><span class="timer-num">${icon('timer')}<strong data-timer-for="${actor}">${seconds}</strong><small>detik</small></span><div class="timer-track"><div class="timer-fill" data-timer-bar-for="${actor}" style="width:100%"></div></div></div>`;
 }
 function optionsHTML(q,actor,selected,revealed,locked){
  return `<div class="quiz-options ${actor==='biru'||actor==='merah'?'race-options':''}" role="group" aria-label="Pilihan jawaban">${q.options.map((a,i)=>`<button type="button" class="quiz-option ${selected===i?'selected':''} ${revealed?(i===q.correct?'correct':selected===i?'wrong':''):''}" data-action="quiz-answer" data-actor="${actor}" data-index="${i}" aria-pressed="${selected===i}" ${(revealed||locked||selected!==null)?'disabled':''}><span class="option-key">${'ABCD'[i]}</span><span class="od-fill">${esc(a)}</span>${revealed&&i===q.correct?icon('circlecheck'):revealed&&selected===i?icon('close'):''}</button>`).join('')}</div>`;
