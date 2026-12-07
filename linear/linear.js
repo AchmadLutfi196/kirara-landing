@@ -189,7 +189,7 @@ function bacaStage(){
  return `<section class="lin-baca"><div class="lin-baca-wrap">
  <div class="reader-layout">
   <aside>
-   <figure class="reader-figure">${img(s.readerImage,`Ilustrasi ${s.title}`)}<figcaption><strong>${esc(s.title)}</strong> · ${esc(s.origin)}<span class="visual-note">Visual segmen ini: ${esc(seg.visual)}</span></figcaption></figure>
+   <figure class="reader-figure">${img(seg.image||s.readerImage,`Ilustrasi ${s.title} segmen ${lin.segIndex+1}: ${seg.title}`)}<figcaption><strong>${esc(s.title)}</strong> · ${esc(s.origin)}<span class="visual-note">Visual segmen ini: ${esc(seg.visual)}</span></figcaption></figure>
    <div class="card voice-card">
     <div class="od-row gap-4">${icon('sound')}<div class="od-field"><strong>Dengarkan cerita</strong><span class="small muted">Narasi suara segmen ini</span></div>
     <button type="button" class="audio-switch ${lin.audioOn?'is-on':''}" data-action="toggle-audio" aria-pressed="${lin.audioOn}" aria-label="Suara ${lin.audioOn?'aktif':'tidak aktif'}, ketuk untuk ${lin.audioOn?'mematikan':'menyalakan'}"><span class="switch-knob"></span><span class="switch-label">${lin.audioOn?'ON':'OFF'}</span></button></div>
